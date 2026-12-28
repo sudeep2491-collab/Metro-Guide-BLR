@@ -128,13 +128,14 @@ body{display:flex;flex-direction:column}
 .days{display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel2);border-radius:10px;padding:3px;margin-top:10px}
 .days button{border:0;background:none;color:var(--onp);min-height:44px;border-radius:8px;font-weight:600;font-size:14px;line-height:1.15;padding:4px}
 .days button[aria-pressed=true]{background:var(--sel);color:var(--ink)}
-.ft{width:100%;border-collapse:collapse}.ft th{font-size:14px;font-weight:600;color:var(--mute);text-align:left;padding:4px 0 8px}
+@media(max-width:350px){.ft td+td{font-size:17px!important}}
+.fh{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:30px 0 10px}.ft{width:100%;border-collapse:collapse}.ft th{font-size:14px;font-weight:600;color:var(--mute);text-align:left;padding:4px 0 8px}
 .ft td{border-top:1px solid var(--rule);padding:13px 0;vertical-align:middle;font-size:16px;line-height:1.3}.ft td+td,.ft th+th{text-align:right;padding-left:12px;white-space:nowrap}
 .ft td+td{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}.ft .pill{margin-bottom:5px}.ft div{font-weight:600}
 .est2{font-size:14px;color:var(--mute);margin-top:16px}
 </style>
 <div class="side" id="times" hidden><section class="plan"><div class="f" style="margin-top:6px"><label for="tt">Station</label><input id="tt" role="combobox" aria-expanded="false" autocomplete="off" spellcheck="false"></div><div class="days" id="days" role="group" aria-label="Day"></div></section>
-<section class="res"><div id="ttres" aria-live="polite"></div><p class="est2">Times are when trains leave this station and can be a couple of minutes out. Only trains that run all the way to the end of the line are counted. Services can change on special days.</p></section></div>
+<section class="res"><div id="ttres" aria-live="polite"></div><h2 class="fh">All lines, from each end</h2><div id="ttall"></div><p class="est2">Times are when trains leave the station shown and can be a couple of minutes out. Only trains that run all the way to the end of the line are counted. Services can change on special days.</p></section></div>
 <style>
 .map{position:absolute;inset:56px 12px 12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule);box-shadow:0 2px 14px #0f4a3f14;border-radius:16px;touch-action:none;user-select:none;-webkit-user-select:none}
 .map svg#m{width:100%;height:100%;display:block;cursor:grab}
@@ -384,10 +385,13 @@ function times(){const today=svc(Math.floor((nowT()-10800)/DAY)*DAY),day=S.day||
  $('days').innerHTML=DAYS.map(([d,n])=>`<button data-d="${d}" aria-pressed="${d===day}">${n}</button>`).join('');
  $('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.day=b.dataset.d;times();$('days').querySelector(`[data-d=${S.day}]`).focus()});
  if(document.activeElement!==$('tt'))$('tt').value=ST[S.tt].name;let rows='';
- for(const [k,i] of ST[S.tt].on)if(isOpen(k,i))for(const z of [LN[k].open-1,0]){if(z===i)continue;const dir=z>i?0:1;let a=1e9,b=-1;
+ const row=(k,i,z,who)=>{const dir=z>i?0:1;let a=1e9,b=-1;
   for(const [p,q,v] of LN[k].t.dep[day]||[]){if((q>p?0:1)!==dir||q!==z||(dir?p<i:p>i))continue;const lead=off(k,dir,i,'d')-off(k,dir,p,'d');for(const x of v){a=Math.min(a,x+lead);b=Math.max(b,x+lead)}}
-  rows+=`<tr><td><span class="pill ${k}">${NAME[k]}</span><div>to ${esc(lab(LN[k].s[z]))}</div></td><td>${b<0?'None':hm(a)}</td><td>${b<0?'None':hm(b)}</td></tr>`}
- $('ttres').innerHTML=`<table class="ft"><thead><tr><th>Direction</th><th>First train</th><th>Last train</th></tr></thead><tbody>${rows}</tbody></table>`}
+  return `<tr><td><span class="pill ${k}">${NAME[k]}</span><div>${who}to ${esc(lab(LN[k].s[z]))}</div></td><td>${b<0?'None':hm(a)}</td><td>${b<0?'None':hm(b)}</td></tr>`};
+ const tab=(h,b)=>`<table class="ft"><thead><tr><th>${h}</th><th>First train</th><th>Last train</th></tr></thead><tbody>${b}</tbody></table>`;
+ for(const [k,i] of ST[S.tt].on)if(isOpen(k,i))for(const z of [LN[k].open-1,0])if(z!==i)rows+=row(k,i,z,'');
+ $('ttres').innerHTML=tab('Direction',rows);
+ $('ttall').innerHTML=tab('Starting from',Object.keys(LN).filter(k=>LN[k].open&&LN[k].t).map(k=>{const e=LN[k].open-1,n=x=>esc(lab(LN[k].s[x]));return row(k,0,e,n(0)+' ')+row(k,e,0,n(e)+' ')}).join(''))}
 /* ---------- controls ---------- */
 function pickOn(w,s){const o=w==='from'?'to':'from';if(S.focus||S.pend===o&&S[o]!==s){S.pend=null;set(w,s);return}
  if(S[o]===s)S[o]=S[w];S[w]=s;S.pend=w;info(null);refresh(false)}
