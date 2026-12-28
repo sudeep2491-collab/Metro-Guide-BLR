@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bengaluru Metro Guide</title>
+<meta name="description" content="An independent guide to Bengaluru's Namma Metro: map, quickest route, line changes, and first and last trains. Works offline.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f4a3f">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Metro Guide">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Noto Sans Kannada";src:url(fonts/noto-sans-kannada-kannada-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0C80-0CFF,U+200C-200D}
+@font-face{font-family:"Noto Sans Kannada";src:url(fonts/noto-sans-kannada-kannada-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0C80-0CFF,U+200C-200D}</style>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14241f;--mute:#566861;--rule:#d5e3dc;--card:#fff;--soft:#edf5f1;
+--panel:#0f4a3f;--panel2:#1f6153;--onp:#fff;--sel:#ffc145;--btn:#0f4a3f;--onbtn:#fff;--tint:#e6f1ec;
+--P:#7c2f90;--G:#00844f;--Y:#f9c80e;--K:#f06ba8;--B:#0b78c4;--O:#c4560f;--H:#c4560f;--R:#cf2f2b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,"Noto Sans Kannada",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #e09a00;outline-offset:2px}
+h1,h2,p,ol{margin:0;padding:0}
+body{display:flex;flex-direction:column}
+.app{background:var(--tint);position:relative;flex:1;min-height:0}
+.side{position:absolute;inset:0;overflow-y:auto;background:var(--bg);z-index:5}.side[hidden]{display:none}
+.side>section>*{max-width:560px;margin-inline:auto}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:20px;padding:0 6px;border-radius:10px;font-size:13px;font-weight:700;color:#fff;line-height:1}
+.P{background:var(--P)}.G{background:var(--G)}.Y{background:var(--Y);color:#14241f}.K{background:var(--K);color:#14241f}.B{background:var(--B)}.O,.H{background:var(--O)}.R{background:var(--R)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.bar{background:var(--panel);color:var(--onp);display:flex;align-items:baseline;gap:8px;padding:11px 18px 12px}
+.bar h1{font-size:clamp(17px,5.1vw,20px);white-space:nowrap;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+</style>
+<style>
+.intro{position:fixed;inset:0;z-index:50;overflow:hidden;cursor:pointer;background:linear-gradient(#cfe9ee,#fdf3d3 62%,#fff0c2 72%);animation:gone .6s ease-in 4.3s forwards}
+.intro.out{animation:gone .25s ease-in forwards}
+#isv{position:absolute;left:50%;bottom:calc(30% - 12px);width:min(96vw,66vh);aspect-ratio:380/330;transform:translateX(-50%);overflow:visible}
+.soil{position:absolute;left:0;right:0;bottom:0;height:30%;background:var(--panel)}
+.soil svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:34px;display:block;fill:var(--panel);overflow:visible}
+.soil p{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:clamp(17px,5.5vw,40px);font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:0;animation:rise .7s cubic-bezier(.2,.7,.2,1) 1.5s forwards}
+.i-sun{animation:sun 1.7s cubic-bezier(.2,.7,.2,1) both}.i-ray{transform-origin:100px -262px;animation:turn 40s linear infinite}
+.i-beam{opacity:0;animation:beam 2.4s ease-out 1.1s forwards}
+.i-sway{transform-origin:0 0;animation:sway 2.3s ease-in-out 1.7s infinite alternate}
+.i-flut{transform-origin:0 -190px;animation:flut 1.15s ease-in-out 1.8s infinite alternate}.i-flut:nth-of-type(2n){animation-duration:1.5s;animation-delay:2s}
+.i-lim{fill:none;stroke-width:7.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--n) 999;stroke-dashoffset:var(--n);visibility:hidden}
+.i-main{animation:shoot 2.1s linear .3s forwards}.i-sub{animation:grow .6s cubic-bezier(.3,.6,.3,1) var(--d) forwards}
+.i-pop{transform:scale(0);animation:pop .5s cubic-bezier(.3,1.5,.5,1) var(--d) forwards}
+.i-seed{transform:scale(0);animation:seed 1.7s ease-in-out .75s forwards}
+.i-wind{fill:none;stroke:#8fc3c0;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:190 1400;stroke-dashoffset:190;opacity:.9;animation:gust 1.7s ease-in-out var(--d) forwards}
+.i-fly{opacity:0;animation:fly 2.1s cubic-bezier(.4,.1,.7,1) var(--d) forwards}
+.i-gr{fill:none;stroke:var(--G);stroke-width:3;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 100%;animation:grass 1.1s ease-in-out var(--d) infinite alternate}
+@keyframes sun{from{transform:translateY(190px);opacity:0}to{transform:none;opacity:1}}@keyframes turn{to{transform:rotate(360deg)}}@keyframes beam{to{opacity:.5}}
+@keyframes shoot{0%{stroke-dashoffset:var(--n);visibility:visible}26%{stroke-dashoffset:calc(var(--n) - 48);animation-timing-function:ease-in-out}42%{stroke-dashoffset:calc(var(--n) - 54);animation-timing-function:cubic-bezier(.4,.1,.3,1)}100%{stroke-dashoffset:0;visibility:visible}}
+@keyframes grow{from{visibility:visible}to{stroke-dashoffset:0;visibility:visible}}@keyframes pop{to{transform:scale(1)}}
+@keyframes seed{0%{transform:scale(0)}28%,62%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes sway{from{transform:skewX(0)}to{transform:skewX(-4.5deg)}}@keyframes flut{from{transform:translate(-1px,0)}to{transform:translate(6px,2px) rotate(1.6deg)}}
+@keyframes gust{to{stroke-dashoffset:-1000}}@keyframes grass{from{transform:rotate(-4deg)}to{transform:rotate(16deg)}}
+@keyframes fly{0%{opacity:0;transform:none}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(330px,var(--y)) rotate(420deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes gone{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.intro{display:none}}
+</style>
+<div class="intro" id="intro" aria-hidden="true"><svg id="isv" viewBox="-190 -320 380 330"></svg><div class="soil"><svg id="igr" preserveAspectRatio="none"></svg><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10V8Q50-7 100 8V10Z"/></svg><p>Bengaluru Metro Guide</p></div></div>
+<header class="bar"><h1>Bengaluru Metro Guide</h1></header>
+<div class="app">
+<style>
+.plan{background:var(--panel);color:var(--onp);padding:2px 18px 18px}
+.od{position:relative;margin-block:6px 12px;display:grid;gap:8px;padding-right:52px}
+.f{position:relative}
+.f label{position:absolute;left:14px;top:6px;font-size:13px;color:var(--mute);pointer-events:none}
+.f input{width:100%;height:56px;border:0;border-radius:10px;background:var(--card);color:var(--ink);padding:20px 12px 2px 14px;font-weight:600;text-overflow:ellipsis}
+.swap{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:var(--panel2);display:grid;place-items:center;color:var(--onp)}
+.opts{position:absolute;z-index:20;left:0;right:0;top:60px;max-height:290px;overflow:auto;background:var(--card);color:var(--ink);border-radius:10px;box-shadow:0 10px 30px #0f4a3f33;padding:4px;list-style:none;margin:0}
+.opts li{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 10px;border-radius:7px;cursor:pointer;font-size:15px}
+.opts li span:last-child{margin-left:auto;display:flex;gap:3px;flex:none}
+.opts li[aria-selected=true],.opts li:hover{background:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two button{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;border:0;border-radius:12px;background:var(--panel2);color:var(--onp);padding:10px 14px 12px;font-size:15px;line-height:1.3}
+.two button[aria-pressed=true]{background:var(--sel);color:var(--ink)}
+.two b{display:block;font-size:32px;font-weight:600;line-height:1.1;letter-spacing:-.02em}.two b small{font-size:17px;letter-spacing:0}
+.two span{display:block}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.two{display:contents}
+.trio button,.cnt{display:flex;flex-direction:column;justify-content:flex-start;padding:9px 11px 11px;border:0;border-radius:12px;color:var(--ink);font-size:14px;font-weight:600;line-height:1.25;text-align:left}.cnt[hidden]{display:none}
+.trio b{display:block;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.2;letter-spacing:-.02em}.trio b small{font-size:15px}.trio button span{display:block;font-size:13px;font-weight:400;margin-top:2px}
+.trio button[data-n="0"]{background:#a9daf2}.trio button[data-n="1"]{background:#ffb998}.cnt{background:#f6ead0}
+.trio button[aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px #fff}
+.same{font-size:14px;margin-top:12px;color:#d5ebe3}.same[hidden]{display:none}
+</style>
+<div class="side" id="side" hidden>
+<section class="plan">
+ <div class="od">
+  <div class="f"><label for="from">From</label><input id="from" role="combobox" aria-expanded="false" autocomplete="off" spellcheck="false"></div>
+  <div class="f"><label for="to">To</label><input id="to" role="combobox" aria-expanded="false" autocomplete="off" spellcheck="false"></div>
+  <button class="swap" id="swap" aria-label="Swap start and destination"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V4M3 7l3-3 3 3M14 4v12M11 13l3 3 3-3"/></svg></button>
+ </div>
+ <div class="trio"><div class="two" id="two" role="group" aria-label="Route choice"></div>
+ <div class="cnt" id="cnt" hidden></div></div>
+ <p class="same" id="same" hidden>Both options are the same route for this trip.</p>
+</section>
+<style>
+.res{padding:16px 18px 28px}
+.warn{background:#ffe2a3;color:#14241f;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:15px;font-weight:500}
+.steps{list-style:none}
+.steps>li{position:relative;padding:0 0 22px 36px;min-height:58px;font-size:17px;line-height:1.3}
+.steps>li::before{content:"";position:absolute;left:3px;top:0;width:20px;height:20px;border-radius:50%;border:4px solid var(--ink);background:var(--bg);z-index:1}
+.steps>li::after{content:"";position:absolute;left:9px;top:10px;bottom:-10px;width:8px;background:var(--c)}
+.steps>li:last-child{padding-bottom:0;min-height:0}.steps>li:last-child::after{display:none}
+.steps p{font-size:15px;color:var(--mute);margin-top:5px}
+.via{margin-top:2px}.via summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:15px;font-weight:600;cursor:pointer;list-style:none}.via summary::-webkit-details-marker{display:none}
+.via summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.via[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.via ol{list-style:none;display:grid;gap:8px;padding:2px 0 6px}.via li{display:flex;align-items:center;gap:10px;font-size:15px}.via .pill{min-width:40px}
+.est{font-size:14px;color:var(--mute);margin-top:14px}
+.fl{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:18px;font-size:15px;cursor:pointer}.fl input{width:20px;height:20px;accent-color:#0f4a3f;margin:0}
+.about{margin-top:6px;font-size:14px;color:var(--mute)}
+.about summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:32px}.about p{margin-top:8px}.about a{color:inherit}
+.show{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--btn);color:var(--onbtn);font-weight:600;margin-top:24px}
+</style>
+<section class="res"><div id="res" aria-live="polite"></div>
+<label class="fl"><input type="checkbox" id="fut">Include lines opening from 2027</label>
+<label class="fl" style="margin-top:0"><input type="checkbox" id="lat">Include later lines (Orange and Red)</label>
+<details class="about"><summary>About the times</summary>
+<p>This is an independent guide, not a BMRCL app.</p>
+<p>The time runs from boarding your first train to arriving, including changes. Today’s trains use the <a href="https://github.com/Vonter/bmrcl-gtfs">unofficial open timetable dataset</a> of 5 December 2026 (ODbL), built from timetables published by BMRCL. Times can be a couple of minutes out. Holidays and special services can differ.</p>
+<p>Each change allows 4 minutes to walk between platforms, which is this app's assumption.</p>
+<p>Future lines have no timetable. Their times are estimated from planned track length and how fast today's trains cover similar distances, plus an average 4-minute wait at each change. Reported opening dates vary: about May 2027 for the rest of the Pink Line, 2027 for Central Silk Board to KR Pura, and 2027 to 2028 for the airport section. The Orange and Red lines are years away, with reported dates from 2030 to 2036, and the Red Line still needs central approval. Their stations follow BMRCL’s route map.</p>
+<p>Station codes such as P15 are numbered by this app to make the map easy to read. They are not official signs.</p></details>
+</section></div>
+<style>
+.days{display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel2);border-radius:10px;padding:3px;margin-top:10px}
+.days button{border:0;background:none;color:var(--onp);min-height:44px;border-radius:8px;font-weight:600;font-size:14px;line-height:1.15;padding:4px}
+.days button[aria-pressed=true]{background:var(--sel);color:var(--ink)}
+.ft{width:100%;border-collapse:collapse}.ft th{font-size:14px;font-weight:600;color:var(--mute);text-align:left;padding:4px 0 8px}
+.ft td{border-top:1px solid var(--rule);padding:13px 0;vertical-align:middle;font-size:16px;line-height:1.3}.ft td+td,.ft th+th{text-align:right;padding-left:12px;white-space:nowrap}
+.ft td+td{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}.ft .pill{margin-bottom:5px}.ft div{font-weight:600}
+.est2{font-size:14px;color:var(--mute);margin-top:16px}
+</style>
+<div class="side" id="times" hidden><section class="plan"><div class="f" style="margin-top:6px"><label for="tt">Station</label><input id="tt" role="combobox" aria-expanded="false" autocomplete="off" spellcheck="false"></div><div class="days" id="days" role="group" aria-label="Day"></div></section>
+<section class="res"><div id="ttres" aria-live="polite"></div><p class="est2">Times are when trains leave this station and can be a couple of minutes out. Only trains that run all the way to the end of the line are counted. Services can change on special days.</p></section></div>
+<style>
+.map{position:absolute;inset:56px 12px 12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule);box-shadow:0 2px 14px #0f4a3f14;border-radius:16px;touch-action:none;user-select:none;-webkit-user-select:none}
+.map svg#m{width:100%;height:100%;display:block;cursor:grab}
+.ln{fill:none;stroke-width:12;stroke-linejoin:miter;stroke-linecap:round}
+.fut .ln{stroke-dasharray:14 9;stroke-linecap:butt}
+.lab{font:600 19px Figtree,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.lab.x{font-weight:800}
+.cd{font:700 14.5px Figtree,sans-serif;fill:#fff;text-anchor:middle}
+.st{cursor:pointer}.st:hover .lab{text-decoration:underline}
+.dim .base{opacity:.27}.hl .ln{stroke-width:17}.hl .lab{font-weight:800}
+.end{fill:none;stroke:var(--ink);stroke-width:4}
+.key em{font-style:normal}
+@media(max-width:600px){.map{inset:52px 8px 8px;border-radius:14px}}
+.zoom{position:absolute;right:14px;top:14px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--card);display:grid;place-items:center;box-shadow:0 1px 5px #0f4a3f1f}
+.key{position:absolute;left:0;right:0;top:0;height:56px;padding:0 14px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}.key::-webkit-scrollbar{display:none}.key>*{flex:none}
+.key span{height:26px;padding:0 10px;border-radius:13px;font-size:13px}
+.info{position:absolute;left:14px;bottom:14px;width:min(350px,calc(100% - 28px));background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;box-shadow:0 6px 24px #0f4a3f22;user-select:text;touch-action:auto}
+.info[hidden],.trip[hidden]{display:none}
+.key button{height:36px;padding:0 14px;border-radius:18px;border:2px solid var(--btn);background:var(--card);font-size:14px;font-weight:700}
+.key button[aria-pressed=true]{background:var(--btn);color:#fff}
+@media(max-width:820px){.key{height:52px;padding:0 8px;gap:5px}.key em{display:none}.key button{order:-1;padding:0 9px}.key span{padding:0 8px;min-width:0}}
+.trip{position:absolute;left:14px;bottom:14px;width:min(400px,calc(100% - 28px));display:flex;background:var(--card);border-radius:14px;box-shadow:0 6px 24px #0f4a3f22;border:1px solid var(--rule);overflow:hidden}
+.trip>*{border:0;background:none;text-align:left}.trip .t{flex:1;padding:11px 14px;font-size:15px;line-height:1.3}.trip .t b{display:block;font-size:19px;font-weight:800}
+.trip .c{width:48px;font-size:22px;text-align:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--rule);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;background:none;padding:6px 0 7px;font-size:13px;font-weight:600;color:var(--mute);display:grid;justify-items:center;gap:2px}
+.tabs span{display:grid;place-items:center;width:62px;height:30px;border-radius:15px}
+.tabs button[aria-selected=true]{color:var(--ink)}.tabs button[aria-selected=true] span{background:var(--panel);color:#fff}
+.info h2{font-size:18px;line-height:1.2;padding-right:40px}.info .kn{font-size:14px;color:var(--mute)}
+.info .x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;font-size:22px}
+.info .kn{margin-bottom:12px}
+.ftb{width:100%;min-height:44px;margin-top:8px;border:1px solid var(--rule);border-radius:10px;background:none;font-weight:600}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:8px}.go button{min-height:44px;border:0;border-radius:10px;background:var(--btn);color:var(--onbtn);font-weight:600}
+</style>
+<div class="key" id="key"></div>
+<main class="map" id="map"><svg id="m" role="img" aria-label="Schematic map of Namma Metro lines and stations"></svg>
+<div class="zoom"><button id="zi" aria-label="Zoom in"><svg width="18" height="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg></button><button id="zo" aria-label="Zoom out"><svg width="18" height="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9h12"/></svg></button><button id="zf" aria-label="Show whole map"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button></div>
+<div class="trip" id="trip" hidden></div><div class="info" id="info" hidden></div></main>
+</div>
+<nav class="tabs" role="tablist"><button id="tmap" role="tab" aria-controls="map"><span><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M2 5l6-2.5 6 2.500 6-2.500v14.500l-6 2.500-6-2.500-6 2.500zM8 2.500v14.500M14 5v14.500"/></svg></span>Map</button><button id="troute" role="tab" aria-controls="side"><span><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="5" cy="17" r="2.600"/><circle cx="17" cy="5" r="2.600"/><path d="M7.600 17H14a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h6.400"/></svg></span>Route</button><button id="ttimes" role="tab" aria-controls="times"><span><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8.500"/><path d="M11 6v5l3.500 2.200"/></svg></span>First and last</button></nav>
+<script>
+{
+const D={"st":{"CLGA":["Challaghatta","ಚಲ್ಲಘಟ್ಟ"],"KGIT":["Kengeri","ಕೆಂಗೇರಿ"],"MLSD":["Kengeri Bus Terminal","ಕೆಂಗೇರಿ ಬಸ್ ಟರ್ಮಿನಲ್"],"PATG":["Pattanagere","ಪಟ್ಟಣಗೆರೆ"],"BGUC":["Jnanabharathi","ಜ್ಞಾನ ಭಾರತಿ"],"RRRN":["Rajarajeshwari Nagar","ರಾಜರಾಜೇಶ್ವರಿ ನಗರ"],"NYHM":["Pantharapalya - Nayandahalli","ಪಂತರಪಾಳ್ಯ - ನಾಯಂಡಹಳ್ಳಿ"],"MYRD":["Mysore Road","ಮೈಸೂರು ರಸ್ತೆ ಮೆಟ್ರೋ"],"DJNR":["Deepanjali Nagar","ದೀಪಾಂಜಲಿ ನಗರ"],"AGPP":["Attiguppe","ಅತ್ತಿಗುಪ್ಪೆ ಮೆಟ್ರೋ"],"VJN":["Vijayanagar","ವಿಜಯನಗರ"],"HSLI":["Sri Balagangadharanatha Swamiji Station, Hosahalli","ಶ್ರೀ ಬಾಲಗಂಗಾಧರನಾಥ ಮೆಟ್ರೋ"],"MIRD":["Magadi Road","ಮಾಗಡಿ ರಸ್ತೆ ಮೆಟ್ರೊ"],"BRCS":["Krantivira Sangolli Rayanna Railway Station","ಕ್ರಾಂತಿವೀರ ಸಂಗೊಳ್ಳಿ ರಾಯಣ್ಣ"],"KGWA":["Nadaprabhu Kempegowda Station, Majestic","ನಾಡಪ್ರಭು ಕೆಂಪೇಗೌಡ ನಿಲ್ದಾಣ, ಮೆಜೆಸ್ಟಿಕ್"],"VSWA":["Sir M. Visvesvaraya Stn., Central College","ಸರ್ ಎಂ ವಿಶ್ವೇಶ್ವರಯ್ಯ - ಸೆಂಟ್ರಲ್ ಕಾಲೇಜು"],"VDSA":["Dr. B. R. Ambedkar Station, Vidhana Soudha","ಡಾ.ಬಿ.ಆರ್. ಅಂಬೇಡ್ಕರ್ ಠಾಣೆ, ವಿಧಾನಸೌಧ"],"CBPK":["Cubbon Park","ಕಬ್ಬನ್ ಪಾರ್ಕ್"],"MAGR":["Mahatma Gandhi Road","ಮಹಾತ್ಮ ಗಾಂಧಿ ರಸ್ತೆ"],"TTY":["Trinity","ಟ್ರಿನಿಟಿ ಮೆಟ್ರೊ ನಿಲ್ದಾಣ"],"HLRU":["Halasuru","ಹಲಸೂರು"],"IDN":["Indiranagar","ಇಂದಿರಾನಗರ"],"SVRD":["Swami Vivekananda Road","ಸ್ವಾಮಿ ವಿವೇಕಾನಂದ ರಸ್ತೆ"],"BYPH":["Baiyappanahalli","ಬೈಯ್ಯಪ್ಪನಹಳ್ಳಿ ಮೆಟ್ರೋ ನಿಲ್ದಾಣ"],"JTPM":["Benniganahalli","ಬೆನ್ನಿಗಾನಹಳ್ಳಿ"],"KRAM":["Krishnarajapura","ಕೃಷ್ಣರಾಜಪುರ (ಕೆ.ಆರ್.ಪುರ)"],"MDVP":["Singayyanapalya","ಸಿಂಗಯ್ಯನಪಾಳ್ಯ"],"GDCP":["Garudacharpalya","ಗರುಡಾಚಾರ್ ಪಾಳ್ಯ"],"DKIA":["Hoodi","ಹೂಡಿ"],"VWIA":["Seetharampalya","ಸೀತಾರಾಮ ಪಾಳ್ಯ"],"KDNH":["Kundalahalli","ಕುಂದಲಹಳ್ಳಿ"],"VDHP":["Nallurahalli","ನಲ್ಲೂರಹಳ್ಳಿ"],"SSHP":["Sri Sathya Sai Hospital","ಶ್ರೀ ಸತ್ಯ ಸಾಯಿ ಆಸ್ಪತ್ರೆ"],"ITPL":["Pattandur Agrahara","ಪಟ್ಟಂದೂರು ಅಗ್ರಹಾರ"],"KDGD":["Kadugodi Tree Park","ಕಾಡುಗೋಡಿ ಟ್ರೀ ಪಾರ್ಕ್"],"UWVL":["Hopefarm Channasandra","ಹೋಪ್ ಫಾರ್ಮ್ ಚನ್ನಸಂದ್ರ"],"WHTM":["Whitefield (Kadugodi)","ವೈಟ್‌ಫೀಲ್ಡ್ (ಕಾಡುಗೋಡಿ)"],"BIET":["Madavara","ಮದವರ"],"JIDL":["Chikkabidarakallu","ಚಿಕ್ಕಬಿದರಕಲ್ಲು"],"MNJN":["Manjunathanagara","ಮಂಜುನಾಥನಗರ"],"NGSA":["Nagasandra","ನಾಗಸಂದ್ರ"],"DSH":["Dasarahalli","ದಾಸರಹಳ್ಳಿ"],"JLHL":["Jalahalli","ಜಾಲಹಳ್ಳಿ"],"PYID":["Peenya Industry","ಪೀಣ್ಯ ಇಂಡಸ್ಟ್ರಿ"],"PEYA":["Peenya","ಪೀಣ್ಯ"],"YPI":["Goraguntepalya","ಗೊರಗುಂಟೆಪಾಳ್ಯ"],"YPM":["Yeshwantpur","ಯಶವಂತಪುರ"],"SSFY":["Sandal Soap Factory","ಸಾಂಡಲ್ ಸೋಪ್ ಕಾರ್ಖಾನೆ"],"MHLI":["Mahalakshmi","ಮಹಾಲಕ್ಷ್ಮಿ"],"RJNR":["Rajajinagar","ರಾಜಾಜಿನಗರ"],"KVPR":["Mahakavi Kuvempu Road","ಮಹಾಕವಿ ಕುವೆಂಪು ರಸ್ತೆ"],"SPRU":["Srirampura","ಶ್ರೀರಾಮಪುರ"],"SPGD":["Mantri Square Sampige Road","ಮಂತ್ರಿ ಸ್ಕ್ವೇರ್ ಸಂಪಿಗೆ ರಸ್ತೆ"],"CKPE":["Chickpete","ಚಿಕ್ಕಪೇಟೆ"],"KRMT":["Krishna Rajendra Market","ಕೃಷ್ಣರಾಜೇಂದ್ರ ಮಾರುಕಟ್ಟೆ"],"NLC":["National College","ನ್ಯಾಶನಲ್ ಕಾಲೇಜು"],"LBGH":["Lalbagh","ಲಾಲ್ ಬಾಗ್"],"SECE":["South End Circle","ತಿ.ನಂ.ಶ್ರೀ ವೃತ್ತ"],"JYN":["Jayanagar","ಜಯನಗರ"],"RVR":["Rashtreeya Vidyalaya Road","ರಾಷ್ಟ್ರೀಯ ವಿದ್ಯಾಲಯ ರಸ್ತೆ"],"BSNK":["Banashankari","ಬನಶಂಕರಿ"],"JPN":["Jaya Prakash Nagar","ಜೆಪಿ ನಗರ"],"PUTH":["Yelachenahalli","ಯಲಚೇನಹಳ್ಳಿ"],"APRC":["Konanakunte Cross","ಕೋಣನಕುಂಟೆ ಕ್ರಾಸ್"],"KLPK":["Doddakallasandra","ದೊಡ್ಡಕಲ್ಲಸಂದ್ರ"],"VJRH":["Vajarahalli","ವಾಜರಹಳ್ಳಿ"],"TGTP":["Thalaghattapura","ತಲಘಟ್ಟಪುರ"],"APTS":["Silk Institute","ರೇಷ್ಮೆ ಸಂಸ್ಥೆ"],"RGDT":["Ragigudda","ರಾಗಿಗುಡ್ಡ"],"JDHP":["Jayadeva Hospital","ಜಯದೇವ ಆಸ್ಪತ್ರೆ"],"BTML":["BTM Layout","ಬಿಟಿಎಂ ಬಡಾವಣೆ"],"SBJT":["Central Silk Board","ಸೆಂಟ್ರಲ್ ಸಿಲ್ಕ ಬೋರ್ಡ್"],"HSRL":["Bommanahalli","ಬೊಮ್ಮನಹಳ್ಳಿ"],"OFDC":["Hongasandra","ಹೊಂಗಸಂದ್ರ"],"MSRN":["Kudlu Gate","ಕುಡ್ಲು ಗೇಟ್"],"CKBR":["Singasandra","ಸಿಂಗಸಂದ್ರ"],"BSRD":["Hosa Road","ಹೊಸ ರಸ್ತೆ"],"HOSR":["Beratena Agrahara","ಬೆರಟೇನ ಅಗ್ರಹಾರ"],"ETCT":["Electronic City","ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ"],"ECTN":["Infosys Foundation Konappana Agrahara","ಇನ್ಫೋಸಿಸ್ ಫೌಂಡೇಶನ್ ಕೊನಪ್ಪನ ಅಗ್ರಹಾರ"],"HSKR":["Huskur Road","ಹುಸ್ಕೂರು ರಸ್ತೆ"],"HBGI":["Biocon Hebbagodi","ಬಯೋಕಾನ್ ಹೆಬ್ಬಗೋಡಿ"],"BMSD":["Delta Electronics Bommasandra","ಡೆಲ್ಟಾ ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಬೊಮ್ಮಸಂದ್ರ"],"GTGR":["Kalena Agrahara","ಕಾಳೇನ ಅಗ್ರಹಾರ"],"HIMU":["Hulimavu","ಹುಳಿಮಾವು"],"IIMB":["Bilekahalli-I.I.M.B","ಬಿಳೇಕಹಳ್ಳಿ ಐಐಎಂ-ಬಿ"],"NSPL":["N.S. Palya - J.P. Nagar 4th Phase","ಎನ್ ಎಸ್ ಪಾಳ್ಯ"],"SGRC":["S.G. Palya (Suddagunte Palya)","ಸುದ್ದಗುಂಟೆಪಾಳ್ಯ"]},"ln":{"PURPLE":{"dep":{"h":[[14,23,"x0c"],[36,0,"dw0 xc go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go bo dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go p0 p0 nc"],[7,27,"koe g2 go go go go go go go go go go go go 1tm j22 go go go go go go go go go go go go go go go go go go go go go go gg"],[33,7,"1dtc cu go go go go go go go go go go"],[27,7,"j4c ka go go go go go go go go go go go go go go go go go go go go go go fbo go go go go go go go go go go 5zp"],[14,33,"owo f0 z0 ic z0 go ic"],[14,36,"o9c 76 8c go go 8c 8c go go 8c 8c go go 8c yi ic go ic ic z0"],[0,36,"dw0 xc p0 p0 go ic ic ic ic go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go a0 dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc ic go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go"]],"w":[[14,23,"lzo go 1zo 8kc h4o go"],[18,0,"1gyo go"],[27,0,"sxo"],[36,0,"dw0 xc go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go bo dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go p0 p0 nc"],[7,27,"koe g2 go go go go go go go go go go go go 1tm iea is go go go go go go go go go go go go go go go go go go go go go go go"],[14,18,"1gi0 go"],[23,7,"193c"],[33,7,"189c cu go go go go go go 1e0 go go go go go go go go go go go go go"],[27,7,"j4c ka go go go go go go go go go go go go go go go go go go go xc go py1"],[23,14,"p1o nuc go 1wc go"],[14,33,"owo f0 ic go ic go ic go ic"],[14,36,"o9c fi xc go go go go go go 8c yi ic go ic ic z0"],[0,36,"dw0 xc p0 p0 go ic ic ic ic go go go 1e0 go go go go go go go go go go go go go go go go go go go go go go go go go go go a0 dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc a0 go go go go go go go go 1e0 go go 1e0 go go go go go go go go go go go go go go go go go go go go go go go go go go 50"]],"m":[[14,23,"lzo go 1zo 8kc h4o go"],[18,0,"1gyo go"],[36,0,"bt0 xc lo k0 go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go bo dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go p0 p0 nc"],[7,27,"koe g2 go go go go go go go go go go go go 1tm ile go go go go go go go go go go go go go go go go go go go go go go go gg"],[14,18,"1gi0 go"],[23,7,"193c"],[33,7,"189c cu go go go go go go 1e0 go go go go go go go go go go go go go"],[27,7,"j4c ka go go go go go go go go go go go go go go go go go go go go go go py1"],[23,14,"1cw0 go 1wc go"],[14,33,"owo f0 ic go ic go ic go ic"],[14,36,"o9c fi go go go go go go go go 8c yi ic go ic ic z0"],[0,36,"bt0 xc p0 p0 go ic ic ic ic ic ic ic ic ic go go 1e0 go go go go go go go go go go go go go go go go go go go go go go go go go go go a0 dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc ic go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go"]],"s":[[36,0,"jg0 go go go go go go go go go go go go go go go go go go go go go 50 dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go nc"],[0,36,"jg0 p0 p0 p0 8c go go go go go go go go go go go go go go go go go go go go go go go go go dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go bo"]]},"s":["CLGA","KGIT","MLSD","PATG","BGUC","RRRN","NYHM","MYRD","DJNR","AGPP","VJN","HSLI","MIRD","BRCS","KGWA","VSWA","VDSA","CBPK","MAGR","TTY","HLRU","IDN","SVRD","BYPH","JTPM","KRAM","MDVP","GDCP","DKIA","VWIA","KDNH","VDHP","SSHP","ITPL","KDGD","UWVL","WHTM"],"km":[0.0,2.07,3.6,5.2,7.19,8.0,8.83,9.63,10.72,11.94,13.03,14.08,15.22,16.31,17.12,18.45,19.39,20.18,21.43,22.57,23.76,25.16,26.47,27.51,29.43,30.51,32.27,33.51,35.12,36.15,37.08,38.09,38.83,40.33,41.36,42.33,43.38],"a0":[0,183,343,513,717,823,931,1036,1155,1291,1422,1542,1670,1801,1908,2059,2177,2274,2411,2546,2679,2828,3014,3135,3291,3420,3566,3708,3869,3986,4094,4219,4307,4457,4582,4685,4919],"d0":[0,209,369,539,743,849,957,1062,1181,1317,1448,1568,1696,1827,1942,2085,2203,2300,2437,2572,2705,2854,3040,3161,3317,3446,3592,3734,3895,4012,4120,4245,4333,4483,4608,4711,5019],"a1":[0,100,203,328,478,566,691,798,915,1076,1219,1365,1494,1650,1771,1957,2106,2239,2374,2511,2608,2726,2869,2984,3114,3243,3363,3494,3630,3749,3854,3962,4068,4272,4442,4602,4811],"d1":[0,126,229,354,504,592,717,824,941,1102,1245,1391,1520,1676,1797,1983,2132,2265,2400,2537,2634,2752,2903,3010,3140,3269,3389,3520,3656,3775,3880,3988,4094,4298,4468,4628,4911]},"GREEN":{"dep":{"h":[[31,0,"dw0 p0 p0 p0 p0 p0 p0 p0 p0 ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic bo dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc bo ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic bo dc dc dc dc ic go go go go go go ku ku"],[26,6,"ko9 ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ia g0q ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic gm"],[0,31,"dw0 p0 p0 p0 p0 p0 ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc 3c 96 96 96 96 ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic dc dc dc dc go go go go go go go go go go p0 p0 p0 ic"],[6,26,"io5 hz ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic gy0 ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic"]],"m":[[31,0,"bt0 xc xc 8c p0 p0 p0 p0 p0 p0 p0 p0 go go go go go go go go go go go go go go go go go go go go go go go go f0 dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc 50 go go go go go go go go go go go go go go go go go go go go go go f0 dc dc dc dc dc dc 8c go go go go go go go ku ku"],[26,6,"klr go go go go go go go go go go go go go go go go go go go gm hi2 go go go go go go go go go go go go go go go go go go go"],[0,31,"bt0 15o xc p0 p0 p0 p0 p0 go go go go go go go go go go go go go go go go go go go go go go go go go bo bo dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go go go go go go go go go 50 dc dc dc dc dc go go go go go go go go go go go go go a0 p0 3c"],[6,26,"iln gb go go go go go go go go go go go go go go go go go go go go hsq ja go go go go go go go go go go go go go go go go fd"]],"s":[[31,0,"jg0 p0 p0 p0 lo go go go go go go go go go go go go go go go go go go go go go go go go go dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go k0 f0"],[0,31,"jg0 go go go go go go go go go go go go go go go go go go go go go go bo dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go k0 k0 p0 p0 1o"]],"w":[[31,0,"dw0 p0 p0 p0 p0 p0 p0 p0 p0 go go go go go go go go go go go go go go go go go go go go go go go go f0 dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc 50 go go go go go go go go go go go go go go go go go go go go go go f0 dc dc dc dc dc dc 8c go go go go go go go ku ku"],[26,6,"klr go go go go go go go go go go go go go go go go go go go gm hi2 go go go go go go go go go go go go go go go go go go go"],[0,31,"dw0 p0 p0 p0 p0 p0 ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic dc bo bo dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go go go go go go go go go 50 dc dc dc dc dc go go go go go go go go go go go go go a0 p0 3c"],[6,26,"ins ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic ic hrw ja go go go go go go go go go go go go go go go go fd"]]},"s":["BIET","JIDL","MNJN","NGSA","DSH","JLHL","PYID","PEYA","YPI","YPM","SSFY","MHLI","RJNR","KVPR","SPRU","SPGD","KGWA","CKPE","KRMT","NLC","LBGH","SECE","JYN","RVR","BSNK","JPN","PUTH","APRC","KLPK","VJRH","TGTP","APTS"],"km":[0.0,1.73,2.49,3.15,4.59,5.5,6.21,7.13,8.11,9.23,10.35,11.36,12.21,13.22,13.94,15.1,16.8,17.82,18.5,19.66,20.67,21.59,22.56,23.45,24.81,25.68,27.07,28.2,29.39,30.69,31.68,33.11],"a0":[0,140,235,324,470,575,668,775,887,1010,1127,1235,1338,1438,1531,1649,1810,1931,2020,2145,2246,2353,2465,2570,2732,2835,2971,3094,3220,3347,3458,3601],"d0":[0,166,261,350,496,601,694,801,913,1036,1153,1261,1364,1464,1557,1675,1844,1957,2046,2171,2272,2379,2491,2604,2758,2861,2997,3120,3246,3373,3484,3701],"a1":[0,117,227,354,480,603,739,843,997,1110,1221,1329,1429,1554,1644,1757,1926,2043,2137,2237,2339,2447,2565,2687,2799,2906,2999,3105,3250,3339,3435,3601],"d1":[0,143,253,380,506,629,765,869,1031,1136,1247,1355,1455,1580,1670,1791,1952,2069,2163,2263,2365,2473,2591,2713,2825,2932,3025,3131,3276,3365,3461,3701]},"YELLOW":{"dep":{"m":[[0,15,"e4c 1e0 15o xc xc qo ic go go go go go go go go a0 a0 a0 a0 a0 a0 96 96 96 96 96 96 96 96 96 96 96 96 a0 a0 a0 a0 a0 a0 a0 a0 bo go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go a0 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 a0 a0 a0 a0 a0 a0 a0 a0 dc dc dc dc dc dc go go go go go go go go p0 p0 p0 p0 xc 15o"],[15,0,"e4c 1e0 15o xc go go go go go go go go go a0 a0 a0 a0 a0 a0 96 96 96 96 96 96 96 96 96 96 96 96 a0 a0 a0 a0 a0 a0 a0 a0 dc go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 a0 a0 a0 a0 a0 a0 a0 bo bo bo bo bo go go go go go go go go go go go go go go go k0"]],"h":[[0,15,"go0 xc 8c xc xc p0 ic go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go k0 k0 k0 k0 k0 k0 k0 k0 u0 xc xc 15o 15o"],[15,0,"go0 xc xc p0 go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go k0 k0 k0 k0 k0 k0 k0 k0 k0 k0 k0 k0 k0 ic"]],"s":[[0,15,"jg0 u0 u0 u0 u0 u0 u0 nc nc nc nc nc k0 k0 k0 k0 go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go k0 k0 k0 k0 k0 k0 k0 p0 p0 xc xc 15o"],[15,0,"jg0 u0 u0 u0 u0 nc nc nc nc k0 k0 k0 k0 k0 k0 go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go k0 k0 k0 k0 k0 k0 k0 k0 k0 k0 k0 go"]],"w":[[0,15,"go0 xc xc qo ic go go go go go go go go a0 a0 a0 a0 a0 a0 96 96 96 96 96 96 96 96 96 96 96 96 a0 a0 a0 a0 a0 a0 a0 a0 bo go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go a0 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 a0 a0 a0 a0 a0 a0 a0 a0 dc dc dc dc dc dc go go go go go go go go p0 p0 p0 p0 xc 15o"],[15,0,"go0 xc go go go go go go go go go a0 a0 a0 a0 a0 a0 96 96 96 96 96 96 96 96 96 96 96 96 a0 a0 a0 a0 a0 a0 a0 a0 dc go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 96 a0 a0 a0 a0 a0 a0 a0 bo bo bo bo bo go go go go go go go go go go go go go go go k0"]]},"s":["RVR","RGDT","JDHP","BTML","SBJT","HSRL","OFDC","MSRN","CKBR","BSRD","HOSR","ETCT","ECTN","HSKR","HBGI","BMSD"],"km":[0.0,1.25,2.51,3.4,4.75,5.8,6.96,8.48,9.67,11.06,12.03,13.05,14.45,15.5,16.72,18.04],"a0":[0,93,233,351,497,610,741,902,1035,1184,1301,1421,1571,1694,1829,1973],"d0":[0,119,267,377,523,636,767,928,1061,1210,1327,1447,1597,1720,1855,2073],"a1":[0,117,252,375,525,646,762,911,1045,1205,1336,1449,1596,1705,1853,1973],"d1":[0,143,278,401,551,672,788,937,1071,1231,1362,1475,1622,1739,1879,2073]},"PINK":{"dep":{"h":[[5,0,"gp9 go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go 6o"],[0,5,"gp9 go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go"]],"s":[[5,0,"jh9 go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go 6o"],[0,5,"jh9 go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go"]],"w":[[5,0,"gp9 go go go go go go go go go go go go dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go go go"],[0,5,"gp9 go go go go go go go go go go go go dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go go a0"]],"m":[[5,0,"dx9 go go go go go go go go go go go go go go go go go go dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go go go"],[0,5,"dox go go go go go go go go go go go go go go go go go go go dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go go go go go go go go go go go go go go go go dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc dc go go go go go go go go go go go go go go go go f0"]]},"s":["GTGR","HIMU","IIMB","NSPL","JDHP","SGRC"],"km":[0.0,1.07,2.76,4.42,5.14,6.6],"a0":[-45,98,270,435,532,736],"d0":[0,124,296,461,607,836],"a1":[-45,129,274,440,612,736],"d1":[0,204,300,466,638,836]}},"hol":["20261212","20261225","20261226","20270109","20270123","20270213","20270227","20270313","20270327","20270410","20270424","20270508","20270522","20270612","20270626","20270710","20270724","20270814","20270828","20270911","20270925","20271009","20271023","20271113","20271127"]};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const WALK=240,WAIT=240,FIT={a:16.960,b:74.304};
+/* ---------- network ---------- */
+const NAME={P:'Purple Line',G:'Green Line',Y:'Yellow Line',K:'Pink Line',B:'Blue Line',O:'Orange Line',H:'Orange Line',R:'Red Line'},LV={P:0,G:0,Y:0,K:1,B:1,O:2,H:2,R:2},COL={P:'var(--P)',G:'var(--G)',Y:'var(--Y)',K:'var(--K)',B:'var(--B)',O:'var(--O)',H:'var(--H)',R:'var(--R)'},DARK={Y:1,K:1};
+const ST={};for(const id in D.st)ST[id]={id,name:D.st[id][0],kn:D.st[id][1],on:[]};
+const rename={KGWA:'Majestic (Nadaprabhu Kempegowda)',VDSA:'Vidhana Soudha (Dr. B. R. Ambedkar)',VSWA:'Sir M. Visvesvaraya, Central College',BRCS:'KSR City Railway Station (Krantivira Sangolli Rayanna)',HSLI:'Hosahalli (Sri Balagangadharanatha Swamiji)',MYRD:'Mysuru Road',RVR:'RV Road (Rashtreeya Vidyalaya)',KRMT:'KR Market (Krishna Rajendra)',KRAM:'KR Pura (Krishnarajapura)',SGRC:'SG Palya (Suddagunte Palya)',NSPL:'JP Nagar 4th Phase (NS Palya)',IIMB:'Bilekahalli, IIMB',JPN:'JP Nagar (Jaya Prakash Nagar)',SPGD:'Sampige Road (Mantri Square)',NYHM:'Nayandahalli (Pantharapalya)',ECTN:'Konappana Agrahara (Infosys Foundation)',BMSD:'Bommasandra (Delta Electronics)',MAGR:'MG Road (Mahatma Gandhi)',SVRD:'SV Road (Swami Vivekananda)'};
+for(const k in rename)ST[k].name=rename[k];
+const SHORT={SBJT:'Silk Board',JDHP:'Jayadeva',K13:'Cantonment',KGWA:'Majestic',VDSA:'Vidhana Soudha',VSWA:'Central College',BRCS:'KSR City Railway Stn',HSLI:'Hosahalli',RVR:'RV Road',KRMT:'KR Market',KRAM:'KR Pura',SGRC:'SG Palya',NSPL:'JP Nagar 4th Phase',IIMB:'Bilekahalli, IIMB',JPN:'JP Nagar',SPGD:'Sampige Road',NYHM:'Nayandahalli',ECTN:'Konappana Agrahara',BMSD:'Bommasandra',MAGR:'MG Road',SVRD:'SV Road',KVPR:'Kuvempu Road'};
+const ALIAS={KGWA:'kempegowda bus stand kbs',BRCS:'ksr sbc bangalore city railway station',SGRC:'tavarekere christ university',IIMB:'iim bangalore',GTGR:'gottigere',ECTN:'infosys',ITPL:'itpl itpb tech park',JDHP:'jayadeva',SBJT:'silk board',KRAM:'kr puram tin factory',WHTM:'kadugodi',MYRD:'mysore road satellite',VDHP:'nallurhalli',YPM:'yeshwanthpur railway station',KRMT:'city market',MAGR:'brigade road church street',B28:'airport kempegowda blr',K13:'cantt railway'};
+const FUT={K:[['K7','Dairy Circle'],['K8','Lakkasandra'],['K9','Langford Town'],['K10','National Military School'],'MAGR',['K12','Shivajinagar'],['K13','Bengaluru Cantonment'],['K14','Pottery Town'],['K15','Tannery Road'],['K16','Venkateshpura'],['K17','Kadugundanahalli'],['NGW','Nagawara','ನಾಗವಾರ']],
+B:['SBJT',['B2','HSR Layout'],['B3','Agara','ಅಗರ'],['B4','Ibbaluru','ಇಬ್ಬಲೂರು'],['B5','Bellanduru'],['B6','Devarabeesanahalli'],['B7','Kadubeesanahalli','ಕಾಡುಬೀಸನಹಳ್ಳಿ'],['B8','Marathahalli','ಮಾರತಹಳ್ಳಿ'],['B9','ISRO','ಇಸ್ರೋ'],['B10','Doddanekundi'],['B11','DRDO Sports Complex'],['B12','Saraswathi Nagara','ಸರಸ್ವತಿ ನಗರ'],'KRAM',['B14','Kasturi Nagara','ಕಸ್ತೂರಿ ನಗರ'],['B15','Horamavu','ಹೊರಮಾವು'],['B16','HRBR Layout'],['B17','Kalyana Nagara','ಕಲ್ಯಾಣ ನಗರ'],['B18','HBR Layout'],'NGW',['B20','Veerannapalya','ವೀರಣ್ಣಪಾಳ್ಯ'],['B21','Kempapura','ಕೆಂಪಾಪುರ'],['B22','Hebbala','ಹೆಬ್ಬಾಳ'],['B23','Kodigehalli','ಕೊಡಿಗೇಹಳ್ಳಿ'],['B24','Jakkuru Cross','ಜಕ್ಕೂರು ಕ್ರಾಸ್'],['B25','Yelahanka','ಯಲಹಂಕ'],['B26','Bagaluru Cross','ಬಾಗಲೂರು ಕ್ರಾಸ್'],['B27','Doddajala','ದೊಡ್ಡಜಾಲ'],['B28a','Airport City'],['B28','Airport, KIAL Terminals','ಕೆಂಪೇಗೌಡ ಅಂತಾರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ನಿಲ್ದಾಣ']]};
+const LATER={O:['NSPL',['O2','JP Nagar 5th Phase'],'JPN',['O4','Kadirenahalli'],['O5','Kamakya Junction'],['O6','Hosakerehalli'],['O7','Dwaraka Nagar'],'MYRD',['O9','Nagarbhavi Circle'],['O10','Vinayaka Layout'],['O11','Papareddy Palya'],['O12','BDA Complex, Nagarbhavi'],['O13','Sumanahalli Cross'],['O14','Chowdeshwari Nagar'],['O15','Freedom Fighters Colony'],['O16','Kanteerava Nagar'],'PEYA',['O18','Muthyala Nagara'],['O19','BEL Circle'],['O20','Nagashettyhalli'],'B22','B21'],
+H:['HSLI',['H2','KHB Colony'],['H3','Kamakshipalya'],'O13',['H5','Sunkadakatte'],['H6','Herohalli'],['H7','Byadarahalli'],['H8','Kamath Layout'],['H9','Kadabagere']],
+R:['B22',['R2','Ganganagar'],['R3','Mekhri Circle'],['R4','Palace Guttahalli'],['R5','Bangalore Golf Course'],['R6','Basaveshwara Circle'],'VSWA',['R8','Town Hall'],['R9','Shanthinagara'],['R10','NIMHANS'],'K7',['R12','Koramangala 2nd Block'],['R13','Koramangala 3rd Block'],['R14','Jakkasandra'],'B3','B4',['R17','Bellandur Gate'],['R18','Kaikondrahalli'],['R19','Doddakanelli'],['R20','Carmelaram'],['R21','Ambedkar Nagar'],['R22','Muthanallur Cross'],['R23','Dommasandra'],['R24','Sompura'],['R25','Kada Agrahara Road'],['R26','Sarjapura'],['R27','Sarjapura Terminal']]};
+const addS=(e,lv)=>{if(typeof e==='string')return e;if(!ST[e[0]])ST[e[0]]={id:e[0],name:e[1],kn:e[2]||'',on:[],fut:lv};return e[0]};
+const rep=(n,v)=>Array(n).fill(v);
+const LN={P:{t:D.ln.PURPLE},G:{t:D.ln.GREEN},Y:{t:D.ln.YELLOW},K:{t:D.ln.PINK},B:{},O:{},H:{},R:{}};
+for(const k in LN){const L=LN[k];L.s=L.t?[...L.t.s]:[];L.open=L.s.length}
+LN.K.s.push(...FUT.K.map(e=>addS(e,1)));LN.B.s=FUT.B.map(e=>addS(e,1));for(const k in LATER)LN[k].s=LATER[k].map(e=>addS(e,2));
+const air=[2,2.4,2.6,4.6,5,5,5.5].map(v=>v*27.09/27.1);
+const kmF={K:rep(12,13.76/12),B:[...rep(12,19.75/12),...rep(9,11.35/9),...air],O:rep(21,32.15/21),H:rep(8,12.5/8),R:rep(26,37.8/26)};
+/* run[i]: seconds from departing i to arriving i+1; dwell 26 */
+for(const k in LN){const L=LN[k];L.run=[];const n=L.open;if(L.t)for(let i=0;i<n-1;i++)L.run.push(L.t.a0[i+1]-L.t.d0[i]);for(const d of kmF[k]||[])L.run.push(Math.round(FIT.a+FIT.b*d));L.s.forEach((s,i)=>ST[s].on.push([k,i]))}
+const code=(k,i)=>k+(i+1);
+const isOpen=(k,i)=>i<LN[k].open,shown=(k,lv)=>LN[k].open||(LV[k]&&lv>=LV[k]),ends=(k,lv)=>LV[k]&&lv>=LV[k]?LN[k].s.length:LN[k].open,vis=(k,i)=>i<ends(k,S.fut);
+/* ---------- time, always Bengaluru wall clock held as UTC ---------- */
+const nowT=()=>Math.floor(Date.now()/1000)+19800,DAY=86400,dt=t=>new Date(t*1000);
+const hm=t=>{const d=dt(t),h=d.getUTCHours();return (h%12||12)+':'+String(d.getUTCMinutes()).padStart(2,'0')+(h<12?' am':' pm')};
+const hol=new Set(D.hol),svc=d0=>{const d=dt(d0),y=d.toISOString().slice(0,10).replace(/-/g,'');return hol.has(y)?'h':d.getUTCDay()===0?'s':d.getUTCDay()===1?'m':'w'};
+for(const k in LN)if(LN[k].t)for(const s in LN[k].t.dep)for(const g of LN[k].t.dep[s]){let a=0;g[2]=g[2].split(' ').map(x=>a+=parseInt(x,36))}
+/* offset helpers inside one direction */
+const off=(k,dir,i,w)=>{const t=LN[k].t,n=LN[k].open;return t[w+dir][dir?n-1-i:i]};
+function trainsFrom(k,i,j,t,max){ /* trains serving i then j, leaving i at or after t */
+ const dir=j>i?0:1,out=[],d0=Math.floor(t/DAY)*DAY;
+ for(let o=-1;o<3&&out.length<max;o++){const base=d0+o*DAY,day=[];
+  for(const [a,z,v] of LN[k].t.dep[svc(base)]||[]){if((z>a?0:1)!==dir)continue;if(dir?!(a>=i&&z<=j):!(a<=i&&z>=j))continue;
+   const lead=off(k,dir,i,'d')-off(k,dir,a,'d');for(const x of v){const dep=base+x+lead;if(dep>=t)day.push({dep,arr:dep+off(k,dir,j,'a')-off(k,dir,i,'d'),end:z,dir})}}
+  out.push(...day)}
+ return out.sort((a,b)=>a.dep-b.dep).slice(0,max)}
+/* ---------- path search over (station, line) ---------- */
+function path(from,to,future,fewest){
+ const key=(s,k)=>s+'|'+k,dist={},prev={},Q=[];
+ const lim=k=>ends(k,+future);
+ const push=(n,c,p)=>{if(dist[n]===undefined||c<dist[n]){dist[n]=c;prev[n]=p;Q.push([c,n])}};
+ for(const [k,i] of ST[from].on)if(i<lim(k))push(key(from,k),0,null);
+ const done=new Set;let end=null;
+ while(Q.length){let m=0;for(let q=1;q<Q.length;q++)if(Q[q][0]<Q[m][0])m=q;const [c,n]=Q.splice(m,1)[0];if(done.has(n))continue;done.add(n);
+  const [s,k]=n.split('|');if(s===to){end=n;break}
+  const L=LN[k],i=L.s.indexOf(s);
+  for(const j of [i-1,i+1])if(j>=0&&j<lim(k))push(key(L.s[j],k),c+L.run[Math.min(i,j)]+26,n);
+  for(const [k2,i2] of ST[s].on)if(k2!==k&&i2<lim(k2))push(key(s,k2),c+WALK+WAIT+(fewest?1e6:0),n)}
+ if(!end)return null;const seq=[];for(let n=end;n;n=prev[n])seq.unshift(n.split('|'));
+ const legs=[];for(const [s,k] of seq){const i=LN[k].s.indexOf(s),l=legs[legs.length-1];if(l&&l.k===k)l.j=i;else legs.push({k,i,j:i})}
+ return legs.filter(l=>l.i!==l.j)}
+function timeIt(legs,t0,future){
+ let t=t0;const out=[];
+ legs.forEach((l,n)=>{const dir=l.j>l.i?1:-1,idx=[];for(let i=l.i;i!==l.j+dir;i+=dir)idx.push(i);let dep,arr=[],to;
+  if(future){dep=n?t+WALK+WAIT:t;let c=dep;idx.forEach((i,q)=>{if(q){c+=LN[l.k].run[Math.min(i,idx[q-1])]}arr.push(c);if(q)c+=26});to=dir>0?LN[l.k].s.length-1:0}
+  else{const tr=trainsFrom(l.k,l.i,l.j,n?t+WALK:t,8).sort((a,b)=>a.arr-b.arr)[0];if(!tr)return;dep=tr.dep;to=tr.end;arr=idx.map((i,q)=>q?dep+off(l.k,tr.dir,i,'a')-off(l.k,tr.dir,l.i,'d'):dep)}
+  out.push({...l,idx,arr,dep,to,gap:n?dep-t:0});t=arr[arr.length-1]});
+ return{legs:out,dep:out[0].dep,arr:t,dur:t-out[0].dep,chg:out.length-1,sig:legs.map(l=>l.k+l.i+'-'+l.j).join()}}
+/* ---------- state ---------- */
+let S={from:'IDN',to:'ETCT',fut:0,at:null,pick:0,focus:0,tab:'map',pend:null,tt:'KGWA',day:null};
+try{const v=JSON.parse(localStorage.getItem('nm1'));if(v&&ST[v.from]&&ST[v.to])S={...S,from:v.from,to:v.to,fut:Math.min(2,+v.fut||0)}}catch(e){}
+const save=()=>{try{localStorage.setItem('nm1',JSON.stringify({from:S.from,to:S.to,fut:S.fut}))}catch(e){}};
+let R=null;
+const min=s=>Math.max(1,Math.round(s/60)),dur=s=>`${min(s)} <small>min</small>`;
+const span=(a,b)=>(Math.floor(b/60)-Math.floor(a/60))*60;
+const badge=(k,i)=>`<span class="pill ${k}">${code(k,i)}</span>`,badges=(s)=>ST[s].on.filter(([k,i])=>vis(k,i)).map(x=>badge(...x)).join('');
+const chgT=n=>n?n+(n>1?' line changes':' line change'):'No line changes';
+const stN=n=>n+(n>1?' stations':' station'),stops=r=>r.legs.reduce((a,l)=>a+l.idx.length-1,0);
+const visible=s=>!ST[s].fut||ST[s].fut<=S.fut;
+function plan(){
+ if(!visible(S.from))S.from='KGWA';if(!visible(S.to))S.to=S.from==='IDN'?'KGWA':'IDN';
+ const t=S.at??nowT(),q=S.from===S.to?null:path(S.from,S.to,S.fut,false),f=q&&path(S.from,S.to,S.fut,true);
+ R=q?[timeIt(q,t,S.fut),timeIt(f,t,S.fut)]:[];R.t=t}
+function results(){
+ const el=$('res'),tw=$('two');$('cnt').hidden=!R.length;$('same').hidden=!R.length||R[0].sig!==R[1].sig;if(!R.length){tw.innerHTML='';el.innerHTML='<p>Start and destination are the same. Choose another station.</p>';return}
+ const r=R[S.pick],same=R[0].sig===R[1].sig,wait=r.dep-R.t,other=Math.floor(r.dep/DAY)!==Math.floor(R.t/DAY);
+ tw.innerHTML=R.map((x,n)=>`<button data-n="${n}" aria-pressed="${n===S.pick}"><b>${dur(span(x.dep,x.arr))}</b>${n?'Fewest changes':'Quickest'}<span>${chgT(x.chg)}</span></button>`).join('');
+ $('cnt').innerHTML=`<b>${stops(r)}</b>Stations`;
+ const seen=new Set([...el.querySelectorAll('.via[open]')].map(d=>d.dataset.l));
+ el.innerHTML=(!S.fut&&wait>2700?`<p class="warn">No trains right now. The next one leaves at ${hm(r.dep)}${other?' tomorrow':''}.</p>`:'')+
+ `<ol class="steps">${r.legs.map((l,n)=>`<li style="--c:${COL[l.k]}">${n?'Change at':'Start at'} <b>${esc(lab(LN[l.k].s[l.i]))}</b><p><span class="pill ${l.k}">${NAME[l.k]}</span> towards ${esc(lab(LN[l.k].s[l.to]))}</p><details class="via" data-l="${l.k+l.i+'-'+l.j}"><summary>${stN(l.idx.length-1)}</summary><ol>${l.idx.slice(1).map(i=>`<li>${badge(l.k,i)}${esc(lab(LN[l.k].s[i]))}</li>`).join('')}</ol></details></li>`).join('')}<li>Arrive at <b>${esc(lab(S.to))}</b></li></ol><button class="show" id="show">Show on map</button>`+(S.fut?'<p class="est">Times are estimates while future lines are included.</p>':'');
+ el.querySelectorAll('.via').forEach(d=>d.open=seen.has(d.dataset.l));
+ $('show').onclick=()=>{S.focus=1;S.pend=null;S.tab='map';draw(true);chrome()};
+ tw.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.pick=+b.dataset.n;S.focus=1;results();draw(true);chrome();tw.children[S.pick].focus({preventScroll:true})})}
+const lab=s=>SHORT[s]||ST[s].name;
+/* ---------- map geometry: runs of evenly spaced stations, corners as plain points ---------- */
+const XY={},SIDE={},GEO={P:[],G:[],Y:[],K:[],B:[],O:[],H:[],R:[]};
+const U=64;
+/* Every neighbouring pair of stations is exactly U apart. Lines are straight and bend only at a station.
+   legs: [stations, heading in degrees], 0 = right, 90 = down */
+function run(k,A,legs,from,to,side){let [x,y]=A,i=from;const d=to>from?1:-1,g=[];
+ const put=()=>{const id=LN[k].s[i];if(!XY[id])XY[id]=[x*U,y*U];const sd=typeof side==='function'?side(i):side;if(sd&&!SIDE[id])SIDE[id]=sd;g.push([...XY[id],i])};put();
+ for(const [n,h] of legs){const a=h*Math.PI/180;for(let q=0;q<n;q++){x+=Math.cos(a);y+=Math.sin(a);i+=d;put()}}
+ return d>0?g:g.reverse()}
+/* two straight legs of n and m stations from A to B; b picks the side of the corner */
+function elbow(A,B,n,m,b){const x=B[0]-A[0],y=B[1]-A[1],c=Math.hypot(x,y),h=Math.atan2(y,x),t=Math.acos((n*n+c*c-m*m)/(2*n*c)),h1=h+b*t,X=A[0]+n*Math.cos(h1),Y=A[1]+n*Math.sin(h1),D=180/Math.PI;return[[n,h1*D],[m,Math.atan2(B[1]-Y,B[0]-X)*D]]}
+const xy=(k,i)=>XY[LN[k].s[i]].map(v=>v/U),join=(k,...g)=>GEO[k]=g.reduce((a,b)=>a.concat(b.slice(1)));
+{const O=[0,0],MG=[4,0],RV=[2.2397,5.9949],J=[4.2397,5.9949],pk=Math.atan2(J[1],J[0]-4)*180/Math.PI;
+ join('P',run('P',O,[[14,135]],14,0,i=>i<10?'r':'l'),run('P',O,[[6,0],[5,-62.2]],14,25,i=>i>21?'l':i>19?'r':i===16?'b':'a'));
+ GEO.P.push(...run('P',xy('P',25),[[11,0]],25,36,'u').slice(1));
+ join('G',run('G',O,[[5,-90],[11,-150]],16,0,i=>i>10?'l':'r'),run('G',O,elbow(O,RV,4,3,1),16,23,i=>i>20?'l':'r'),run('G',RV,[[2,90],[6,150]],23,31,'l'));
+ GEO.Y=run('Y',RV,[[4,0],[11,30]],0,15,i=>i>4?'r':'a');
+ const south=run('K',J,[[4,pk]],4,0,'r'),mid=run('K',MG,[[6,pk]],10,4,'r');join('K',south,mid,run('K',MG,[[7,pk-180]],10,17,'l'));
+ const kr=xy('P',25),ng=xy('K',17),sb=xy('Y',4);
+ join('B',run('B',sb,elbow(sb,kr,4,8,1),0,12,'r'),run('B',kr,elbow(kr,ng,3,3,1),12,18,i=>i>15?'u':i===13?'l':'r'),run('B',ng,[[3,-150],[7,-50]],18,28,i=>i<22?'l':'r'))
+ /* later lines: straight runs, evenly spaced between the places where they meet other lines */
+ const along=(k,a,b,A,B)=>{const g=[];for(let i=a;i<=b;i++){const f=(i-a)/(b-a),id=LN[k].s[i];if(!XY[id])XY[id]=[(A[0]+(B[0]-A[0])*f)*U,(A[1]+(B[1]-A[1])*f)*U];if(!SIDE[id])SIDE[id]='r';g.push([...XY[id],i])}return g};
+ const at=(k,i)=>xy(k,i),beside=(k,i,n)=>{const a=XY[LN[k].s[i]],b=XY[LN[k].s[i+1]],c=Math.hypot(b[0]-a[0],b[1]-a[1]),x=-(b[1]-a[1])/c*n,y=(b[0]-a[0])/c*n;return[[...a,i],[a[0]+(b[0]-a[0])*.12+x,a[1]+(b[1]-a[1])*.12+y],[a[0]+(b[0]-a[0])*.88+x,a[1]+(b[1]-a[1])*.88+y],[...b,i+1]]};
+ const sum=[-6,0];
+ join('O',along('O',0,2,at('O',0),at('O',2)),along('O',2,7,at('O',2),at('O',7)),along('O',7,12,at('O',7),sum),along('O',12,16,sum,at('O',16)),along('O',16,20,at('O',16),at('O',20)),beside('O',20,14));
+ join('H',along('H',0,3,at('H',0),sum),run('H',sum,[[5,180]],3,8,'b'));
+ join('R',along('R',0,6,at('R',0),at('R',6)),along('R',6,10,at('R',6),at('R',10)),along('R',10,14,at('R',10),at('R',14)),beside('R',14,14),run('R',at('R',15),[[11,30]],15,26,'r'))}
+/* bespoke labels at interchanges: dx, dy, anchor */
+const X={KGWA:[-36,7,'end'],MAGR:[36,40,'start'],RVR:[-36,7,'end'],JDHP:[-11,47,'end'],SBJT:[16,-36,'end'],KRAM:[36,36,'start'],NGW:[0,-44,'middle'],RGDT:[-4,-37,'middle'],BTML:[8,47,'middle']},
+ ONE={MAGR:'b',KRAM:'a',SBJT:'a'};
+function mark(s){const on=ST[s].on.filter(([k,i])=>vis(k,i)),[x,y]=XY[s],n=on.length,w=40,H=25*n,x0=x-w/2,y0=y-H/2;
+ let g=n>1?`<rect x="${x0-6}" y="${y0-5}" width="${w+12}" height="${H+10}" rx="18" fill="var(--bg)" stroke="var(--ink)" stroke-width="3.5"/>`:'';
+ on.forEach(([k,i],q)=>{const Y=y0+q*25+1;g+=`<rect x="${x0}" y="${Y}" width="${w}" height="23" rx="11.5" fill="${COL[k]}" stroke="var(--bg)" stroke-width="${n>1?0:2}"/><text class="cd" x="${x}" y="${Y+16.7}" ${DARK[k]?'style="fill:#14241f"':''}>${code(k,i)}</text>`});
+ const spot=d=>{let lx,ly,a,rot=0;if(d==='x'){[lx,ly,a]=X[s];lx+=x;ly+=y}else if(d==='u'){lx=x+7;ly=y-17;a='start';rot=-45}else if(d==='d'){lx=x+2;ly=y+27;a='start';rot=45}else[lx,ly,a]={r:[x+30,y+7,'start'],l:[x-30,y+7,'end'],a:[x,y-(n>1?H/2+12:22),'middle'],b:[x,y+(n>1?H/2+22:34),'middle'],ne:[x+27,y-20,'start'],se:[x+27,y+33,'start'],nw:[x-27,y-20,'end'],sw:[x-27,y+33,'end']}[d];if(s==='CBPK'&&d==='a'&&S.fut)lx-=24;if(s==='VSWA'&&d==='a')lx+=2;return[lx,ly,a,rot]};
+ const t=lab(s),own=n===1&&ONE[s]?ONE[s]:X[s]?'x':SIDE[s]||'r';let p=spot(own);
+ if(free){const tw=t.length*(n>1?11:10),area=([lx,ly,a,rot])=>{if(rot)return Array.from({length:Math.ceil(tw/16)},(_,q)=>{const c=8+q*16,cx=lx+c*.707,cy=ly+(rot<0?-1:1)*c*.707;return[cx-9,cy-9,cx+9,cy+9]});const x1=a==='start'?lx:a==='end'?lx-tw:lx-tw/2;return[[x1,ly-15,x1+tw,ly+3]]};
+  const dirs=[own,'r','l','a','b','ne','se','nw','sw','u','d'],ok=(d,lines)=>{const A=area(spot(d));return!A.some(b=>free.boxes.some(q=>q[4]!==s&&hits(b,q))||lines&&free.seg.some(q=>crosses(b,q)))};
+  const d=dirs.find(d=>ok(d,1))||dirs.find(d=>ok(d,0));if(d){p=spot(d);free.boxes.push(...area(p).map(b=>[...b,'']))}else p=null}
+ return`<g class="st" data-s="${s}"><rect x="${x0-6}" y="${y0-6}" width="${w+12}" height="${H+12}" fill="transparent"/>${g}${p?`<text class="lab ${n>1?'x':''}" x="${p[0]}" y="${p[1]}" text-anchor="${p[2]}"${p[3]?` transform="rotate(${p[3]} ${p[0]} ${p[1]})"`:''}>${s==='VSWA'&&!free?`<tspan x="${p[0]}" dy="-20">Central</tspan><tspan x="${p[0]}" dy="20">College</tspan>`:esc(t)}</text>`:''}</g>`}
+const hits=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
+const crosses=(b,[x1,y1,x2,y2])=>{let t0=0,t1=1;const dx=x2-x1,dy=y2-y1;for(const [p,q] of [[-dx,x1-b[0]],[dx,b[2]-x1],[-dy,y1-b[1]],[dy,b[3]-y1]]){if(!p){if(q<0)return false;continue}const t=q/p;if(p<0){if(t>t1)return false;if(t>t0)t0=t}else{if(t<t0)return false;if(t<t1)t1=t}}return true};
+let free=null;
+/* only the busiest view needs this: codes and lines become obstacles and each name takes a clear side, interchanges first */
+function room(){free=null;if(S.fut<2)return;const seg=[],boxes=[];for(const k in GEO)GEO[k].forEach((p,i)=>{const q=GEO[k][i+1];if(q)seg.push([p[0],p[1],q[0],q[1]])});
+ for(const s in XY){const n=ST[s].on.length,[x,y]=XY[s],h=25*n/2+(n>1?6:0),w=n>1?27:21;boxes.push([x-w,y-h,x+w,y+h,s])}free={seg,boxes}}
+const byLinks=(a,b)=>ST[b].on.length-ST[a].on.length;
+const TAG={KGWA:[-36,-23,'end'],MAGR:[-32,62,'end'],RVR:[-36,33,'end'],JDHP:[-26,68,'end'],SBJT:[-6,52,'start'],KRAM:[-36,0,'end'],NGW:[0,-78,'middle']};
+function tag(s,t,big){const [x,y]=XY[s],d=SIDE[s]||'r',w=t.length*(big?10:9)+(big?16:20),h=big?32:26,[dx,dy,a]=TAG[s]||(d==='r'?[-32,0,'end']:d==='l'?[32,0,'start']:d==='a'||d==='u'?[0,40,'middle']:[0,-40,'middle']),X0=x+dx-(a==='end'?w:a==='middle'?w/2:0);
+ return`<g pointer-events="none"><rect x="${X0}" y="${y+dy-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/><text x="${X0+w/2}" y="${y+dy+(big?6.5:5)}" text-anchor="middle" style="font:800 ${big?19:15}px Figtree,sans-serif;fill:var(--bg)">${t}</text></g>`}
+const part=(k,a,b)=>{const g=GEO[k],i=g.findIndex(p=>p[2]===a),j=g.findIndex(p=>p[2]===b);return g.slice(Math.min(i,j),Math.max(i,j)+1)};
+const pl=(k,pts)=>`<polyline class="ln" stroke="${COL[k]}" points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`;
+const svg=$('m');let V=null;
+/* ---------- opening animation: the four lines sprout from the soil as one trunk, branch out and come into leaf in the sun and wind ---------- */
+{const el=$('intro');let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,len=p=>p.slice(1).reduce((a,q,i)=>a+Math.hypot(q[0]-p[i][0],q[1]-p[i][1]),0),d=p=>'M'+p.map(q=>q.join(' ')).join('L');
+ const T={P:[[[-11.1,8],[-11.1,-95],[-61,-145],[-110,-145],[-135,-170]],[[-61,-145],[-61,-190],[-88,-217]]],K:[[[11.1,8],[11.1,-95],[61,-145],[110,-145],[135,-170]],[[61,-145],[61,-190],[88,-217]]],
+  G:[[[-3.7,8],[-3.7,-150],[-30,-177],[-30,-252]],[[-30,-212],[-58,-240],[-58,-256]]],Y:[[[3.7,8],[3.7,-150],[30,-177],[30,-252]],[[30,-212],[58,-240],[58,-256]]]};
+ const LEAF='M0 0C5-8 14-9 20 0C14 9 5 8 0 0Z',GR=['#00844f','#2f9e5b','#5fb74f','#0b6b45','#8cc84b'];let limbs='',dots='';const leaves=['','','',''];
+ const leaf=(x,y,t)=>{const o=Math.floor(rnd()*4),k=.62+rnd()*.5,D=(t+rnd()*.35).toFixed(2);
+  leaves[o]+=rnd()<.17?`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(k*1.05).toFixed(2)})"><g class="i-pop" style="--d:${D}s">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-5.5" rx="4" ry="5.5" fill="#f58fbd" transform="rotate(${a})"/>`).join('')}<circle r="2.6" fill="#ffd45c"/></g></g>`
+   :`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rnd()*360).toFixed()}) scale(${k.toFixed(2)})"><path class="i-pop" style="--d:${D}s" d="${LEAF}" fill="${GR[Math.floor(rnd()*5)]}"/></g>`};
+ for(const k in T){const [m,b]=T[k];limbs+=`<path class="i-lim i-main" stroke="${COL[k]}" style="--n:${len(m).toFixed(1)}" d="${d(m)}"/><path class="i-lim i-sub" stroke="${COL[k]}" style="--n:${len(b).toFixed(1)};--d:1.75s" d="${d(b)}"/>`;
+  for(const [p,t] of [[b[0],1.7],[m[m.length-1],2.3],[b[b.length-1],2.3]])dots+=`<g transform="translate(${p})"><circle class="i-pop" style="--d:${t}s" r="6" fill="#fff" stroke="#14241f" stroke-width="3"/></g>`;
+  for(const [L,t0] of [[m.slice(2),1.9],[b,2.05]])L.slice(1).forEach((q,i)=>{const p=L[i],n=Math.round(Math.hypot(q[0]-p[0],q[1]-p[1])/3.4);for(let j=0;j<n;j++){const f=(j+.5)/n,a=rnd()*6.283,r=9+rnd()*24;leaf(p[0]+(q[0]-p[0])*f+Math.cos(a)*r,p[1]+(q[1]-p[1])*f+Math.sin(a)*r,t0+i*.15+f*.2)}});
+  const e=m[m.length-1],g=b[b.length-1];for(const [x,y] of [e,g])for(let j=0;j<7;j++){const a=j*.9+rnd(),r=14+rnd()*14;leaf(x+Math.cos(a)*r,y+Math.sin(a)*r,2.35)}}
+ const rays=Array.from({length:12},(_,i)=>`<path d="M100-316v-16" stroke="#ffc145" stroke-width="6" stroke-linecap="round" transform="rotate(${i*30} 100 -262)"/>`).join('');
+ const seed=`<g transform="translate(0 -44)"><g class="i-seed"><path d="${LEAF}" transform="translate(6 0) rotate(-32) scale(1.5)" fill="#5fb74f"/><path d="${LEAF}" transform="translate(-6 0) rotate(-148) scale(1.5)" fill="#2f9e5b"/></g></g>`;
+ const W=innerWidth;let grass='';for(let x=8;x<W;x+=22){const j=x+rnd()*12,u=j/W,y=3.4*(8-30*u*(1-u))+2;if(Math.abs(j-W/2)<34)continue;grass+=`<path class="i-gr" style="--d:${(-rnd()*1.1).toFixed(2)}s" d="M${j.toFixed(1)} ${y.toFixed(1)}q1-9 6-${(12+rnd()*9).toFixed(1)}M${(j+4).toFixed(1)} ${y.toFixed(1)}q3-6 9-9"/>`}
+ $('igr').setAttribute('viewBox',`0 0 ${W} 34`);$('igr').innerHTML=grass;
+ const wind=[[-250,1.7,'q90-26 190 0t190 0t190 0'],[-120,2.15,'q80 22 170 0t170 0q60-14 62-38q-4-20-22-14q-12 8 2 18'],[-60,2.9,'q90-20 180 0t180 0t180 0'],[-300,3,'q90 20 180 0t180 0t180 0'],[-185,2.5,'q80-18 170 0t170 0t170 0']].map(([y,t,p])=>`<path class="i-wind" style="--d:${t}s" d="M-300 ${y}${p}"/>`).join('');
+ let fly='';for(let i=0;i<13;i++)fly+=`<g transform="translate(${(-120+rnd()*220).toFixed()} ${(-250+rnd()*120).toFixed()})"><path class="i-fly" style="--d:${(2.4+rnd()*1.1).toFixed(2)}s;--y:${(20+rnd()*130).toFixed()}px" d="${LEAF}" transform-origin="10 0" fill="${i%4?GR[i%5]:'#f58fbd'}"/></g>`;
+ $('isv').innerHTML=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient><linearGradient id="beam" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></linearGradient></defs>
+  <g class="i-sun"><circle cx="100" cy="-262" r="190" fill="url(#glow)"/><g class="i-ray">${rays}</g><circle cx="100" cy="-262" r="40" fill="#ffc145"/></g>
+  <g class="i-sway">${limbs}${seed}<g class="i-flut">${leaves[0]}</g><g class="i-flut">${leaves[1]}</g>${dots}<g class="i-flut">${leaves[2]}</g><g class="i-flut">${leaves[3]}</g></g>
+  <g class="i-beam" fill="url(#beam)"><path d="M80-250L-190-40L-120 0Z"/><path d="M92-240L-70 5L10 5Z"/><path d="M108-240L60 5L130 5Z"/></g>${wind}${fly}`;
+ const end=()=>el.remove();el.onclick=()=>{el.classList.add('out')};addEventListener('keydown',()=>el.classList.add('out'),{once:true});
+ el.addEventListener('animationend',e=>{if(e.target===el)end()});setTimeout(end,6000)}
+function draw(fit){room();
+ let b='';for(const k of ['R','H','O','B','K','Y','G','P']){const L=LN[k];if(L.open)b+=pl(k,part(k,0,L.open-1));if(ends(k,S.fut)>L.open)b+=`<g class="fut">${pl(k,part(k,Math.max(0,L.open-1),L.s.length-1))}</g>`}
+ const r=S.focus?R[S.pick]:null,on=r?new Set(r.legs.flatMap(l=>l.idx.map(i=>LN[l.k].s[i]))):new Set;
+ const first=[...on].sort(byLinks).map(mark).join('');b+=Object.keys(XY).filter(s=>visible(s)&&!on.has(s)).sort(byLinks).map(mark).join('');
+ let h='';if(r){h=r.legs.map(l=>pl(l.k,part(l.k,l.i,l.j))).join('')+first;for(const s of [S.from,S.to]){const [x,y]=XY[s],n=ST[s].on.filter(([k,i])=>vis(k,i)).length,W=n>1?62:52,H=25*n+(n>1?20:11);h+=`<rect class="end" x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="${n>1?24:H/2}" pointer-events="none"/>`}}
+ if(r){r.legs.slice(1).forEach(l=>{h+=tag(LN[l.k].s[l.i],'Change')});const m=min(span(r.dep,r.arr));h+=tag(S.to,m+' min',1)}
+ svg.innerHTML=`<g class="${r&&S.focus?'dim':''}"><g class="base">${b}</g></g><g class="hl">${h}</g>`;
+ $('key').innerHTML=Object.keys(NAME).filter(k=>k!=='H'&&shown(k,S.fut)).map(k=>`<span class="pill ${k}">${NAME[k].replace(' Line','<em>&nbsp;Line</em>')}</span>`).join('')+`<button id="futb" aria-label="Show lines opening from 2027" aria-pressed="${S.fut>0}">+ 2027<em> lines</em></button><button id="latb" aria-label="Show later lines, Orange and Red" aria-pressed="${S.fut>1}">+ Later<em> lines</em></button>`;
+ $('futb').onclick=()=>level(S.fut?0:1,'futb');$('latb').onclick=()=>level(S.fut>1?1:2,'latb');
+ if(fit||!V)fitTo(on.size&&S.focus?[...on]:null)}
+function fitTo(list,whole){const all=!list,ids=list||Object.keys(XY).filter(visible),b=svg.getBoundingClientRect();if(all&&!whole&&b.width<600){const W=760;V=[-330,130-W*b.height/b.width/2,W,W*b.height/b.width];view();return}let a=[1e9,1e9,-1e9,-1e9];
+ for(const s of ids){const [x,y]=XY[s];a=[Math.min(a[0],x-(all?40:200)),Math.min(a[1],y-(all?50:85)),Math.max(a[2],x+(all?225:190)),Math.max(a[3],y+50)]}
+ if(all)a=[a[0]-10,a[1]-10,a[2]-10,a[3]];let w=a[2]-a[0],h=a[3]-a[1];const top=(all?30:50)*Math.max(w/(b.width||1),h/(b.height||1));h+=top+(all?0:top*1.9);const ar=(b.width||1)/(b.height||1);let W=Math.max(w,h*ar,620);
+ /* on a phone, a long trip would shrink past reading size: hold the scale, keep the start in view and look towards the destination */
+ if(!all&&b.width<600&&W>760){const s=XY[S.from],W=760,H=W/ar,z=W/b.width,hold=(c,p,lo,hi)=>Math.max(p-hi,Math.min(p+lo,c)),c=[(a[0]+a[2])/2,(a[1]+a[3])/2];
+  V=[hold(c[0],s[0],W/2-190,W/2-310)-W/2,hold(c[1]+50*z,s[1],H/2-70,H/2-150*z)-H/2,W,H];view();return}
+ V=[a[0]-(W-w)/2,a[1]-top-(W/ar-h)/2,W,W/ar];view()}
+const view=()=>{const q=Object.keys(XY).filter(visible).map(s=>XY[s]),lim=(v,size,n)=>{const p=q.map(c=>c[n]),lo=Math.min(...p),hi=Math.max(...p);return Math.max(lo,Math.min(hi,v+size/2))-size/2};V[0]=lim(V[0],V[2],0);V[1]=lim(V[1],V[3],1);svg.setAttribute('viewBox',V.map(v=>v.toFixed(1)).join(' '))};
+const zoomAt=(f,cx,cy)=>{const b=svg.getBoundingClientRect(),W=Math.min(4200,Math.max(260,V[2]*f)),r=W/V[2],px=(cx-b.left)/b.width,py=(cy-b.top)/b.height;V=[V[0]+V[2]*px*(1-r),V[1]+V[3]*py*(1-r),W,V[3]*r];view()};
+const mid=f=>{const b=svg.getBoundingClientRect();zoomAt(f,b.left+b.width/2,b.top+b.height/2)};
+$('zi').onclick=()=>mid(.7);$('zo').onclick=()=>mid(1.43);$('zf').onclick=()=>fitTo(null,1);
+svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.004),e.clientX,e.clientY)},{passive:false});
+const pt=new Map;let moved=0,down=null;
+svg.addEventListener('pointerdown',e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1){moved=0;down=e.target.closest('.st')}svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const b=svg.getBoundingClientRect(),z=V[2]/b.width,p=[...pt.values()];
+ if(pt.size===2){const q=p[0]===o?p[1]:p[0],d0=Math.hypot(o[0]-q[0],o[1]-q[1]),d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]);if(d1>5)zoomAt(d0/d1,(e.clientX+q[0])/2,(e.clientY+q[1])/2);moved=99}
+ else{V[0]-=(e.clientX-o[0])*z;V[1]-=(e.clientY-o[1])*z;moved+=Math.abs(e.clientX-o[0])+Math.abs(e.clientY-o[1]);view()}
+ o[0]=e.clientX;o[1]=e.clientY});
+const up=e=>{if(pt.delete(e.pointerId)&&!pt.size&&e.type==='pointerup'&&moved<8)down?info(down.dataset.s):info(null)};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+let rw=0;const sized=new ResizeObserver(()=>{const w=svg.clientWidth*1e4+svg.clientHeight;if(R&&w!==rw){rw=w;fitTo(R[S.pick]&&S.focus?R[S.pick].legs.flatMap(l=>l.idx.map(i=>LN[l.k].s[i])):null)}});
+/* ---------- station card ---------- */
+function info(s){const el=$('info');if(!s){el.hidden=true;chrome();return}const o=ST[s];
+ el.innerHTML=`<button class="x" aria-label="Close">×</button><h2>${esc(o.name)}</h2><p class="kn" lang="kn">${esc(o.kn)}</p><div class="go"><button id="gf">Start here</button><button id="gt">Go here</button></div>${o.fut?"":`<button class="ftb" id="gl">First and last trains</button>`}`;
+ el.hidden=false;el.querySelector('.x').onclick=()=>info(null);$('gf').onclick=()=>pickOn('from',s);$('gt').onclick=()=>pickOn('to',s);$('trip').hidden=true;if($('gl'))$('gl').onclick=()=>{S.tt=s;S.tab='times';info(null)}}
+/* ---------- first and last trains ---------- */
+const DAYS=[['m','Monday'],['w','Tue to Sat'],['s','Sunday'],['h','Holiday, 2nd/4th Sat']];
+function times(){const today=svc(Math.floor((nowT()-10800)/DAY)*DAY),day=S.day||today;
+ $('days').innerHTML=DAYS.map(([d,n])=>`<button data-d="${d}" aria-pressed="${d===day}">${n}</button>`).join('');
+ $('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.day=b.dataset.d;times();$('days').querySelector(`[data-d=${S.day}]`).focus()});
+ if(document.activeElement!==$('tt'))$('tt').value=ST[S.tt].name;let rows='';
+ for(const [k,i] of ST[S.tt].on)if(isOpen(k,i))for(const z of [LN[k].open-1,0]){if(z===i)continue;const dir=z>i?0:1;let a=1e9,b=-1;
+  for(const [p,q,v] of LN[k].t.dep[day]||[]){if((q>p?0:1)!==dir||q!==z||(dir?p<i:p>i))continue;const lead=off(k,dir,i,'d')-off(k,dir,p,'d');for(const x of v){a=Math.min(a,x+lead);b=Math.max(b,x+lead)}}
+  rows+=`<tr><td><span class="pill ${k}">${NAME[k]}</span><div>to ${esc(lab(LN[k].s[z]))}</div></td><td>${b<0?'None':hm(a)}</td><td>${b<0?'None':hm(b)}</td></tr>`}
+ $('ttres').innerHTML=`<table class="ft"><thead><tr><th>Direction</th><th>First train</th><th>Last train</th></tr></thead><tbody>${rows}</tbody></table>`}
+/* ---------- controls ---------- */
+function pickOn(w,s){const o=w==='from'?'to':'from';if(S.focus||S.pend===o&&S[o]!==s){S.pend=null;set(w,s);return}
+ if(S[o]===s)S[o]=S[w];S[w]=s;S.pend=w;info(null);refresh(false)}
+function chrome(){const m=S.tab==='map';$('side').hidden=S.tab!=='route';$('times').hidden=S.tab!=='times';$('ttimes').setAttribute('aria-selected',S.tab==='times');if(S.tab==='times')times();$('map').inert=$('key').inert=!m;$('tmap').setAttribute('aria-selected',m);$('troute').setAttribute('aria-selected',S.tab==='route');
+ const t=$('trip'),x=S.focus&&R&&R[S.pick];t.hidden=!(x||S.pend)||!$('info').hidden;if(t.hidden)return;
+ t.innerHTML=(x?`<button class="t"><b>${dur(span(x.dep,x.arr))}</b>${stN(stops(x))}, ${chgT(x.chg).toLowerCase()}<br>${esc(lab(S.from))} to ${esc(lab(S.to))}</button>`:`<div class="t"><b>${S.pend==='from'?'From':'To'} ${esc(lab(S[S.pend]))}</b>Now tap ${S.pend==='from'?'your destination':'where you start'}</div>`)+'<button class="c" aria-label="Clear trip from map">×</button>';
+ if(x)t.querySelector('.t').onclick=()=>{S.tab='route';chrome()};t.querySelector('.c').onclick=()=>{S.focus=0;S.pend=null;draw(true);chrome()}}
+$('tmap').onclick=()=>{S.tab='map';chrome()};$('troute').onclick=()=>{S.tab='route';info(null)};$('ttimes').onclick=()=>{S.tab='times';info(null)};
+function level(n,f){S.fut=n;info(null);refresh(true);f&&$(f).focus({preventScroll:true})}
+function set(w,s){S.pend=null;const o=w==='from'?'to':'from';if(S[o]===s)S[o]=S[w];S[w]=s;S.focus=1;info(null);refresh(true)}
+function refresh(fit){plan();for(const w of ['from','to'])if(document.activeElement!==$(w))$(w).value=ST[S[w]].name;
+ $('fut').checked=S.fut>0;$('lat').checked=S.fut>1;
+ results();draw(fit);save();chrome()}
+for(const w of ['from','to','tt']){const inp=$(w);let ul=null,cur=0,hits=[];
+ const close=()=>{ul&&ul.remove();ul=null;inp.setAttribute('aria-expanded','false')};
+ const show=q=>{q=q.toLowerCase().replace(/[^a-z0-9\u0c80-\u0cff]+/g,' ').trim();const n=s=>(s.name+' '+lab(s.id)+' '+(ALIAS[s.id]||'')+' '+s.on.map(x=>code(...x)).join(' ')).toLowerCase().replace(/\./g,'')+' '+s.kn;
+  const sc=s=>{const h=n(s);return !q?1:h.startsWith(q)?0:h.includes(' '+q)||h.includes('('+q)?1:h.includes(q)?2:h.replace(/[^a-z0-9]/g,'').includes(q.replace(/ /g,''))?3:9};
+  hits=Object.values(ST).filter(s=>w==='tt'?!s.fut:visible(s.id)).map(s=>[sc(s),s]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].name.localeCompare(b[1].name)).map(x=>x[1]);cur=0;
+  if(!ul){ul=document.createElement('ul');ul.className='opts';ul.id=w+'-list';ul.setAttribute('role','listbox');inp.parentNode.append(ul);inp.setAttribute('aria-controls',ul.id);inp.setAttribute('aria-expanded','true')}
+  ul.innerHTML=hits.length?hits.map((s,i)=>`<li role="option" id="${w}-o${i}" data-i="${i}" aria-selected="${!i}"><span>${esc(s.name)}</span><span>${badges(s.id)}</span></li>`).join(''):'<li>No station by that name</li>';ul.scrollTop=0;inp.setAttribute('aria-activedescendant',w+'-o0');
+  ul.onpointerdown=e=>e.preventDefault();ul.onclick=e=>{const l=e.target.closest('[data-i]');if(l)choose(+l.dataset.i)}};
+ const choose=i=>{const s=hits[i];close();inp.blur();if(s){if(w==='tt'){S.tt=s.id;times()}else set(w,s.id)}};
+ inp.onfocus=()=>{inp.select();show('')};inp.oninput=()=>show(inp.value);inp.onblur=()=>{close();inp.value=ST[S[w]].name};
+ inp.onkeydown=e=>{if(e.key==='Escape')inp.blur();if(!ul||!hits.length)return;if(e.key==='Enter'){e.preventDefault();choose(cur)}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ul.children[cur].setAttribute('aria-selected','false');cur=(cur+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;const l=ul.children[cur];l.setAttribute('aria-selected','true');l.scrollIntoView({block:'nearest'});inp.setAttribute('aria-activedescendant',l.id)}}}
+$('swap').onclick=()=>{[S.from,S.to]=[S.to,S.from];S.focus=1;S.pend=null;refresh(true)};
+$('fut').onchange=()=>level($('fut').checked?1:0);$('lat').onchange=()=>level($('lat').checked?2:1);
+let last=0;setInterval(()=>{const m=Math.floor(nowT()/60);if(m!==last&&S.at===null&&!S.fut&&!pt.size){last=m;const a=document.activeElement;if(!a||!a.closest('#two'))refresh(false)}},5000);
+const start=d=>{if(d&&ST[d.from]&&ST[d.to])S={...S,...d,at:null};refresh(true);sized.observe(svg)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body></html>
