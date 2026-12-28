@@ -10,7 +10,7 @@ An independent map and route guide for Bengaluru's Namma Metro. **This is not a 
 ## Put it online with GitHub Pages
 
 1. Create a public repository, for example `metro-guide`.
-2. Upload everything in this folder, keeping the `fonts` and `icons` folders.
+2. Upload all the files in this folder. They all sit at the top level.
 3. Open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
 
 After a minute or two it opens at `https://YOUR-USERNAME.github.io/metro-guide/`.
@@ -30,4 +30,4 @@ If you change any file, also change `VERSION` in `sw.js`, or phones may keep the
 
 - Timetable: [Vonter/bmrcl-gtfs](https://github.com/Vonter/bmrcl-gtfs), dated 5 December 2026, under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The timetable data inside `index.html` is adapted from it and stays under the same licence.
 - Times can be a couple of minutes out. Times on future lines are estimates.
-- Fonts: Figtree and Noto Sans Kannada, under the SIL Open Font License (see `fonts/`).
+- Fonts: Figtree and Noto Sans Kannada, under the SIL Open Font License (see the two LICENSE files).
