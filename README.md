@@ -4,7 +4,7 @@ An independent map and route guide for Bengaluru's Namma Metro. **This is not a 
 
 - Map of the Purple, Green, Yellow and Pink lines, with future lines you can switch on
 - Quickest route and fewest changes, with time, stations and line changes
-- First and last trains from every station
+- Next-train countdown with platform numbers (from the timetable, not live), and first and last trains, for every station
 - Installs to a phone's home screen and works offline
 
 ## Put it online with GitHub Pages
