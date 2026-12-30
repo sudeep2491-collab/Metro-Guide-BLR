@@ -30,6 +30,12 @@ body{display:flex;flex-direction:column}
 <style>
 .bar{background:var(--panel);color:var(--onp);display:flex;align-items:baseline;gap:8px;padding:11px 18px 12px}
 .bar h1{font-size:clamp(17px,5.1vw,20px);white-space:nowrap;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+.bar{position:relative;z-index:6;display:flex;align-items:center;gap:12px;padding:10px 18px 17px;background:linear-gradient(100deg,#0a3a31,#0f4a3f 45%,#17665a)}
+.logo{width:44px;height:44px;flex:none;border-radius:11px;box-shadow:0 0 0 2px #ffffff40}.logo polyline{fill:none;stroke-width:22.6;stroke-linejoin:round}.logo circle:not([r="188"]){fill:#fff;stroke:#14241f;stroke-width:12}
+.bar h1{font-size:clamp(20px,6.2vw,28px);font-weight:900;letter-spacing:.01em;line-height:1;white-space:nowrap;color:#fff}.bar h1 span{color:#ffc145}
+@media(max-width:600px){.bar{padding:9px 16px 16px}.bar h1{font-size:23px;line-height:1.02}.bar h1 span{display:block}.logo{width:48px;height:48px}}
+.trk{position:absolute;left:0;right:0;bottom:0;height:7px;display:grid;grid-template-columns:repeat(4,1fr)}.trk b{position:relative}.trk b:nth-child(1){background:var(--P)}.trk b:nth-child(2){background:var(--G)}.trk b:nth-child(3){background:var(--Y)}.trk b:nth-child(4){background:var(--K)}
+.trk b+b::before{content:"";position:absolute;left:-7px;top:-3.5px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid #14241f}
 </style>
 <style>
 .intro{position:fixed;inset:0;z-index:50;overflow:hidden;cursor:pointer;background:linear-gradient(#cfe9ee,#fdf3d3 62%,#fff0c2 72%);animation:gone .6s ease-in 4.3s forwards}
@@ -60,7 +66,7 @@ body{display:flex;flex-direction:column}
 @media(prefers-reduced-motion:reduce){.intro{display:none}}
 </style>
 <div class="intro" id="intro" aria-hidden="true"><svg id="isv" viewBox="-190 -320 380 330"></svg><div class="soil"><svg id="igr" preserveAspectRatio="none"></svg><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10V8Q50-7 100 8V10Z"/></svg><p>Bengaluru Metro Guide</p></div></div>
-<header class="bar"><h1>Bengaluru Metro Guide</h1></header>
+<header class="bar"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><clipPath id="lgc"><rect width="512" height="512" rx="120"/></clipPath></defs><g clip-path="url(#lgc)"><rect width="512" height="512" fill="#8fd0e6"/><circle cx="256" cy="212" r="188" fill="#fff6dc"/><g transform="translate(256 318) scale(1.12)"><polyline points="-33,80 -33,-20 -100,-87 -100,-130" stroke="var(--P)"/><polyline points="-11,80 -11,-70 -38,-97 -38,-190" stroke="var(--G)"/><polyline points="11,80 11,-70 38,-97 38,-190" stroke="#f7b500"/><polyline points="33,80 33,-20 100,-87 100,-130" stroke="var(--K)"/><circle cx="-100" cy="-130" r="25"/><circle cx="-38" cy="-190" r="25"/><circle cx="38" cy="-190" r="25"/><circle cx="100" cy="-130" r="25"/></g><path d="M0 383Q256 338 512 383V512H0Z" fill="#1f7a5c"/></g></svg><h1><span>Bengaluru</span> Metro Guide</h1><i class="trk" aria-hidden="true"><b></b><b></b><b></b><b></b></i></header>
 <div class="app">
 <style>
 .plan{background:var(--panel);color:var(--onp);padding:2px 18px 18px}
