@@ -100,7 +100,7 @@ body{display:flex;flex-direction:column}
  </div>
  <div class="trio"><div class="two" id="two" role="group" aria-label="Route choice"></div>
  <div class="cnt" id="cnt" hidden></div></div>
- <button class="fl" id="fl" hidden></button><p class="same" id="same" hidden>Both options are the same route for this trip.</p>
+ <button class="farel" id="fl" hidden></button><p class="same" id="same" hidden>Both options are the same route for this trip.</p>
 </section>
 <style>
 .res{padding:16px 18px 28px}
@@ -138,6 +138,7 @@ body{display:flex;flex-direction:column}
 .nx{list-style:none;margin:0;padding:0}.nx li{display:grid;grid-template-columns:6px 1fr auto;gap:0 10px;align-items:center;padding:9px 0;border-top:1px solid var(--rule)}.nx li:first-child{border-top:0}
 .nx b,.nx small{display:block;line-height:1.3}.nx b{font-size:16px;font-weight:600}.nx small{font-size:14px;color:var(--mute)}.nx .r{text-align:right;font-variant-numeric:tabular-nums}.nx .r b{font-size:20px;font-weight:700;white-space:nowrap}.nx p{grid-column:2/-1;font-size:14px;margin-top:3px}
 .bar4{align-self:stretch;border-radius:3px}.bar4.P{background:var(--P)}.bar4.G{background:var(--G)}.bar4.Y{background:var(--Y)}.bar4.K{background:var(--K)}
+.oth{font-size:16px;font-weight:700;margin:20px 0 4px}
 .nxn{font-size:13px;color:var(--mute);margin:2px 0 12px}.ny{background:#ffe2a3;border-radius:10px;padding:10px 12px;font-size:15px;margin-bottom:18px}
 .fh{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:30px 0 10px}.ft{width:100%;border-collapse:collapse}.ft th{font-size:14px;font-weight:600;color:var(--mute);text-align:left;padding:4px 0 8px}
 .ft td{border-top:1px solid var(--rule);padding:13px 0;vertical-align:middle;font-size:16px;line-height:1.3}.ft td+td,.ft th+th{text-align:right;padding-left:12px;white-space:nowrap}
@@ -145,14 +146,14 @@ body{display:flex;flex-direction:column}
 .est2{font-size:14px;color:var(--mute);margin-top:16px}
 </style>
 <div class="side" id="times" hidden><section class="plan"><div class="f" style="margin-top:6px"><label for="tt">Station</label><input id="tt" role="combobox" aria-expanded="false" autocomplete="off" spellcheck="false"></div></section>
-<section class="res"><div id="nyb"></div><h2 class="fh" style="margin-top:0">Next trains</h2><div id="ttn"></div><p class="est2" style="margin-top:8px">Estimated from the timetable, not live tracking, so allow a few minutes either way.</p><h2 class="fh">First and last trains</h2><div class="days" id="days" role="group" aria-label="Day" style="margin-top:0;margin-bottom:14px"></div><div id="ttres" aria-live="polite"></div><h2 class="fh">All lines, from each end</h2><div id="ttall"></div><p class="est2">Times are when trains leave the station shown and can be a couple of minutes out. Only trains that run all the way to the end of the line are counted. Services can change on special days.</p></section></div>
+<section class="res"><div id="nyb"></div><h2 class="fh" style="margin-top:0">Next trains</h2><div id="ttn"></div><h3 class="oth">Other lines, from each end</h3><div id="tto"></div><p class="est2" style="margin-top:8px">Estimated from the timetable, not live tracking, so allow a few minutes either way.</p><h2 class="fh">First and last trains</h2><div class="days" id="days" role="group" aria-label="Day" style="margin-top:0;margin-bottom:14px"></div><div id="ttres" aria-live="polite"></div><h2 class="fh">All lines, from each end</h2><div id="ttall"></div><p class="est2">Times are when trains leave the station shown and can be a couple of minutes out. Only trains that run all the way to the end of the line are counted. Services can change on special days.</p></section></div>
 <style>
 .fopt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fopt>div{background:var(--panel2);border-radius:10px;padding:3px;display:grid;grid-template-columns:1fr 1fr}
 .fopt button{border:0;background:none;color:var(--onp);min-height:44px;border-radius:8px;font-weight:600;font-size:15px}.fopt [aria-pressed=true]{background:var(--sel);color:var(--ink)}
 .fopt .ppl{grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;font-size:15px;font-weight:600;color:var(--onp)}.ppl button{font-size:22px}.ppl button:disabled{opacity:.35}
 .fbig{background:#ffe2a3;border-radius:14px;padding:14px 16px;margin-bottom:8px}.fbig b{display:block;font-size:44px;font-weight:800;line-height:1.1;letter-spacing:-.02em}.fbig span{font-size:15px}
 .nx .on{font-size:13px;font-weight:700;background:var(--panel);color:#fff;border-radius:9px;padding:1px 8px;margin-left:8px;white-space:nowrap}
-.fl{display:block;width:100%;margin-top:12px;min-height:44px;border:1px solid #ffffff40;border-radius:10px;background:none;color:var(--onp);font-size:15px;font-weight:600;text-align:left;padding:0 14px}.fl[hidden]{display:none}.fl::after{content:"›";float:right;font-size:20px;line-height:1}
+.farel{display:block;width:100%;margin-top:12px;min-height:44px;border:1px solid #ffffff40;border-radius:10px;background:none;color:var(--onp);font-size:15px;font-weight:600;text-align:left;padding:0 14px}.farel[hidden]{display:none}.farel::after{content:"›";float:right;font-size:20px;line-height:1}
 </style>
 <div class="side" id="fare" hidden><section class="plan"><div class="f" style="margin-top:6px"><label for="ff">From</label><input id="ff" role="combobox" aria-expanded="false" autocomplete="off" spellcheck="false"></div><div class="f" style="margin-top:8px"><label for="fo">To</label><input id="fo" role="combobox" aria-expanded="false" autocomplete="off" spellcheck="false"></div>
 <div class="fopt"><div role="group" aria-label="Trip"><button id="f1">One way</button><button id="f2">Return</button></div><div class="ppl" role="group" aria-label="People"><button id="fm" aria-label="Fewer people">−</button><span id="fn" aria-live="polite"></span><button id="fp" aria-label="More people">+</button></div></div></section>
@@ -420,20 +421,21 @@ function upcoming(k,i,z,t,max){const dir=z>i?0:1,d0=Math.floor((t-10800)/DAY)*DA
   for(const [p,q,v] of LN[k].t.dep[svc(base)]||[]){if((q>p?0:1)!==dir||(dir?p<i||q>=i:p>i||q<=i))continue;
    const lead=p===i?0:off(k,dir,i,'a')-off(k,dir,p,'d');for(const x of v)if(base+x+lead>=t-20)out.push({at:base+x+lead,end:q,day:o})}}
  return out.sort((a,b)=>a.at-b.at).slice(0,max)}
-function nextTrains(s){const t=nowT(),mins=x=>Math.max(0,Math.floor((x-t)/60));let h='';
- for(const [k,i] of ST[s].on)if(isOpen(k,i))for(const z of [LN[k].open-1,0]){if(z===i)continue;
+/* a name starting with * asks for the lines that do not call at that station, shown from each end of the line */
+function nextTrains(s){const far=s[0]==='*',here=far?new Set(ST[s.slice(1)].on.filter(([k,i])=>isOpen(k,i)).map(x=>x[0])):0,at=far?Object.keys(LN).filter(k=>LN[k].open&&!here.has(k)).sort((a,b)=>'YKPG'.indexOf(a)-'YKPG'.indexOf(b)).flatMap(k=>[[k,0],[k,LN[k].open-1]]):ST[s].on;const t=nowT(),mins=x=>Math.max(0,Math.floor((x-t)/60));let h='';
+ for(const [k,i] of at)if(isOpen(k,i))for(const z of [LN[k].open-1,0]){if(z===i)continue;
   const dir=z>i?0:1,pf=LN[k].t.pf[dir][i],n=upcoming(k,i,z,t,3),nm=x=>esc(lab(LN[k].s[x])),from=dir?LN[k].open-1:0;let big,sub='',note='';
   const end=NY.last[k][dir],hub=s==='KGWA',gone=NY.d+(hub?99900:end+off(k,dir,i,'d')+900),late=(t>=NY.d+84600||nyDay(t)&&(!n[0]||n[0].day))&&t<gone&&t>NY.d+10800;
   if(s==='MAGR'&&t>=NY.d+79200&&t<NY.d+DAY+10800){big='Closed';sub='for New Year’s Eve'}
   else if(late){big=`Every ${NY.gap[k]} min`;sub=hub?'last train 2:45 am':`last leaves ${nm(from)} ${hm(NY.d+end)}`}
   else if(!n[0])big='None';
-  else if(n[0].day||n[0].at-t>=3600){big=hm(n[0].at);sub=n[0].day?'first train tomorrow':'next train'}
+  else if(n[0].day||n[0].at-t>=3600){big=hm(n[0].at);sub=n[0].day?'first train'+(Math.floor(n[0].at/DAY)>Math.floor(t/DAY)?' tomorrow':''):'next train'}
   else{const soon=n.filter(x=>x.at-t<3600),w=x=>mins(x.at)<1?'Due':mins(x.at)+' min';big=w(n[0]);
    sub=soon.length>1?'then '+soon.slice(1).map(x=>mins(x.at)).join(', ')+' min':'last train tonight';
    if(soon.length===1&&upcoming(k,i,z,n[0].at+60,1).some(x=>!x.day))sub='at '+hm(n[0].at);
    const by={};soon.filter(x=>x.end!==z).forEach(x=>(by[x.end]??=[]).push(mins(x.at)<1?'due':mins(x.at)+' min'));
    note=Object.entries(by).map(([e,m])=>`The ${m.join(' and ')} train${m.length>1?'s end':' ends'} at ${nm(e)}`).join('. ')}
-  h+=`<li><span class="bar4 ${k}"></span><div><b>to ${nm(z)}</b><small>${NAME[k]}${pf?', platform '+pf:''}</small></div><div class="r"><b>${big}</b><small>${sub}</small></div>${note?`<p>${note}</p>`:''}</li>`}
+  h+=`<li><span class="bar4 ${k}"></span><div><b>to ${nm(z)}</b><small>${NAME[k]}${far?' from '+nm(i):''}${pf?', platform '+pf:''}</small></div><div class="r"><b>${big}</b><small>${sub}</small></div>${note?`<p>${note}</p>`:''}</li>`}
  return h?`<ul class="nx">${h}</ul>`:''}
 function tick(){if(S.tab==='fare')fares();document.querySelectorAll('[data-next]').forEach(e=>{if(!e.offsetParent)return;const h=nextTrains(e.dataset.next);if(e._h!==h){e._h=h;e.innerHTML=h}})}
 setInterval(tick,5000);document.addEventListener('visibilitychange',tick);
@@ -445,7 +447,7 @@ const DAYS=[['m','Monday'],['w','Tue to Sat'],['s','Sunday'],['h','Holiday, 2nd/
 function times(){const today=svc(Math.floor((nowT()-10800)/DAY)*DAY),day=S.day||today;
  $('days').innerHTML=DAYS.map(([d,n])=>`<button data-d="${d}" aria-pressed="${d===day}">${n}</button>`).join('');
  $('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.day=b.dataset.d;times();$('days').querySelector(`[data-d=${S.day}]`).focus()});
- if(document.activeElement!==$('tt'))$('tt').value=ST[S.tt].name;$('ttn').dataset.next=S.tt;tick();$('nyb').innerHTML=nyNote(nowT());let rows='';
+ if(document.activeElement!==$('tt'))$('tt').value=ST[S.tt].name;$('ttn').dataset.next=S.tt;$('tto').dataset.next='*'+S.tt;tick();$('nyb').innerHTML=nyNote(nowT());let rows='';
  const row=(k,i,z,who)=>{const dir=z>i?0:1;let a=1e9,b=-1;
   for(const [p,q,v] of LN[k].t.dep[day]||[]){if((q>p?0:1)!==dir||q!==z||(dir?p<i:p>i))continue;const lead=off(k,dir,i,'d')-off(k,dir,p,'d');for(const x of v){a=Math.min(a,x+lead);b=Math.max(b,x+lead)}}
   return `<tr><td><span class="pill ${k}">${NAME[k]}</span><div>${who}to ${esc(lab(LN[k].s[z]))}</div></td><td>${b<0?'None':hm(a)}</td><td>${b<0?'None':hm(b)}</td></tr>`};
